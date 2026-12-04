@@ -1,0 +1,195 @@
+{
+ "meta": {
+  "id": "khemet_forgotten_pharaoh",
+  "title": "The Forgotten Pharaoh",
+  "game": "Khemet",
+  "role": "Boss: the Forgotten Pharaoh",
+  "description": "A marching 4/4 in C harmonic minor: low bowed strings, a dry war-drum, a plucked line and a wooden flute that climbs to the raised seventh."
+ },
+ "tempo": 108,
+ "meter": 4,
+ "key": "C",
+ "mode": "harmonic_minor",
+ "seed": "khemet_forgotten_pharaoh",
+ "motif": "1 3 5 3",
+ "room": {
+  "rt60": 1.8,
+  "wet": 0.55
+ },
+ "master": {
+  "lufs": -16,
+  "tape": 0.1
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "wflute",
+   "pan": 0.1,
+   "send": 0.3,
+   "gain": 0.9
+  },
+  "bow": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 43,
+   "n": 3,
+   "send": 0.3,
+   "gain": 0.7
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r - r - r - 5 -",
+   "sub": 2,
+   "send": 0.1,
+   "gain": 0.95
+  },
+  "kick": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "k - - k k - - -",
+   "send": 0.1,
+   "gain": 0.9
+  },
+  "shk": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "s s - s s - s -",
+   "send": 0.1,
+   "gain": 0.3
+  },
+  "pizz": {
+   "role": "arp",
+   "inst": "pizz",
+   "center": 57,
+   "n": 4,
+   "pattern": "0 1 2 1",
+   "sub": 2,
+   "send": 0.2,
+   "gain": 0.5
+  }
+ },
+ "phrases": {
+  "a": "1:1 1:.5 3:.5 5:1 3:1 | 6:1 5:.5 4:.5 3:2 | 4:1 4:.5 6:.5 4:1 2:1 | 5:1.5 4:.5 7,:1 5,:1",
+  "b": "6:2 5:1 6:1 | 7:2 6:1 5:1 | 5:1 3:1 1:2 | 1:1 7,:1 2:2",
+  "c": "1':1 7:1 6:1 5:1 | 4:2 5:1 6:1 | 5:2 4:1 3:1 | 2:1 7,:1 5,:2"
+ },
+ "progs": {
+  "a": "Cm | Ab | Fm | G",
+  "b": "Ab | G | Cm | G",
+  "c": "Fm | Cm | Ab | G7"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "Cm | Ab",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.7,
+    "bass": 0.9,
+    "kick": 1,
+    "shk": 0.5,
+    "pizz": 0.5
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.7
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "break",
+   "chords": "@b",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   },
+   "melody": "b",
+   "xform": {
+    "thin": 0.4
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.7
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "B2",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.8
+   },
+   "melody": "c a",
+   "xform": {
+    "orn": 0.3
+   }
+  },
+  {
+   "name": "peak",
+   "chords": "@c @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.8
+   },
+   "melody": "c b",
+   "xform": {
+    "oct": 1,
+    "orn": 0.35
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "Cm | G",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}

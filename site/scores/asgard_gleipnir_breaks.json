@@ -1,0 +1,195 @@
+{
+ "meta": {
+  "id": "asgard_gleipnir_breaks",
+  "title": "Gleipnir Breaks",
+  "game": "Asgard",
+  "role": "Boss: Fenrir, the Bound Wolf",
+  "description": "A galloping 6-beat in B aeolian: low bowed strings, a pounding kick, a plucked ostinato and a wooden flute that howls up the scale as the chain gives."
+ },
+ "tempo": 112,
+ "meter": 6,
+ "key": "B",
+ "mode": "aeolian",
+ "seed": "asgard_gleipnir_breaks",
+ "motif": "1 1 3 5",
+ "room": {
+  "rt60": 1.7,
+  "wet": 0.5
+ },
+ "master": {
+  "lufs": -15,
+  "tape": 0.08
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "wflute",
+   "pan": 0.1,
+   "send": 0.3,
+   "gain": 0.9
+  },
+  "bow": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 42,
+   "n": 3,
+   "send": 0.3,
+   "gain": 0.75
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r - r - 5 r",
+   "sub": 1,
+   "send": 0.1,
+   "gain": 0.95
+  },
+  "kick": {
+   "role": "perc",
+   "sub": 1,
+   "pattern": "k - k - k k",
+   "send": 0.1,
+   "gain": 0.95
+  },
+  "shk": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "s s s - s s - s s - s -",
+   "send": 0.1,
+   "gain": 0.3
+  },
+  "pizz": {
+   "role": "arp",
+   "inst": "pizz",
+   "center": 54,
+   "n": 4,
+   "pattern": "0 1 2 1 2 1",
+   "sub": 1,
+   "send": 0.2,
+   "gain": 0.55
+  }
+ },
+ "phrases": {
+  "a": "1:1 1:.5 3:.5 5:2 3:1 1:1 | 6:1 5:.5 4:.5 3:2 2:1 1:1 | 1:1 1:.5 3:.5 5:2 6:1 7:1 | 5:3 4:1 3:1 2:1",
+  "b": "6:1 6:.5 5:.5 6:2 7:1 6:1 | 5:1 5:.5 4:.5 5:2 6:1 5:1 | 4:1 3:1 2:1 3:1 4:1 5:1 | 6:2 5:2 7:2",
+  "c": "1':3 7:1 6:1 5:1 | 5:3 4:1 5:1 6:1 | 6:3 5:1 4:1 3:1 | 2:3 1:3"
+ },
+ "progs": {
+  "a": "Bm | G | Bm | A",
+  "b": "G | Em | D | A",
+  "c": "Bm | A | G | F#"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "Bm | G",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.7,
+    "bass": 0.9,
+    "kick": 1,
+    "shk": 0.5,
+    "pizz": 0.5
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.7
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "break",
+   "chords": "@b",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   },
+   "melody": "b",
+   "xform": {
+    "thin": 0.4
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.7
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "B2",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.8
+   },
+   "melody": "c a",
+   "xform": {
+    "orn": 0.3
+   }
+  },
+  {
+   "name": "peak",
+   "chords": "@c @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.8
+   },
+   "melody": "c b",
+   "xform": {
+    "oct": 1,
+    "orn": 0.35
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "Bm | A",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}

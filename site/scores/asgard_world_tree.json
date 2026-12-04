@@ -1,0 +1,182 @@
+{
+ "meta": {
+  "id": "asgard_world_tree",
+  "title": "The World Tree",
+  "game": "Asgard",
+  "role": "Yggdrasil, the shrines and the rune circle",
+  "description": "A slow 4/4 in G mixolydian: a harp rising through bowed strings and glass leaves, a wooden flute above it all. Mostly open fifths, with the flat seventh that gives mixolydian its wide-open sound."
+ },
+ "tempo": 64,
+ "meter": 4,
+ "key": "G",
+ "mode": "mixolydian",
+ "seed": "asgard_world_tree",
+ "motif": "1 3 5",
+ "room": {
+  "rt60": 3.6,
+  "wet": 1.0
+ },
+ "master": {
+  "lufs": -19,
+  "tape": 0.15
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "wflute",
+   "pan": 0.1,
+   "send": 0.5,
+   "gain": 0.9
+  },
+  "harp": {
+   "role": "arp",
+   "inst": "harp",
+   "center": 55,
+   "n": 4,
+   "pattern": "0 1 2 3 2 1 2 1",
+   "sub": 2,
+   "send": 0.45,
+   "gain": 0.5
+  },
+  "bow": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 43,
+   "n": 3,
+   "send": 0.5,
+   "gain": 0.7
+  },
+  "pad": {
+   "role": "pad",
+   "inst": "pad",
+   "center": 55,
+   "n": 4,
+   "send": 0.55,
+   "gain": 0.4
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r - - 5",
+   "send": 0.2,
+   "gain": 0.65
+  },
+  "leaf": {
+   "role": "sparkle",
+   "inst": "glass",
+   "density": 0.5,
+   "center": 82,
+   "send": 0.85,
+   "gain": 0.4
+  },
+  "kal": {
+   "role": "sparkle",
+   "inst": "kalimba",
+   "density": 0.3,
+   "center": 74,
+   "send": 0.6,
+   "gain": 0.35
+  }
+ },
+ "phrases": {
+  "a": "1:2 3:1 5:1 | 7:2 5:1 4:1 | 4:2 5:1 6:1 | 5:4",
+  "b": "6:2 5:1 3:1 | 4:2 6:1 5:1 | 4:1 2:1 4:2 | 1:4",
+  "c": "1':2 7:1 6:1 | 5:2 4:1 5:1 | 6:2 5:1 4:1 | 5:4"
+ },
+ "progs": {
+  "a": "G | F | C | G",
+  "b": "Em | Am | F | G",
+  "c": "G | F | Am | D"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "G | F",
+   "layers": {
+    "harp": 0.4,
+    "bow": 0.6,
+    "pad": 0.4,
+    "leaf": 0.5,
+    "kal": 0.3
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "harp": 0.5,
+    "bow": 0.6,
+    "pad": 0.4,
+    "bass": 0.5,
+    "leaf": 0.5,
+    "kal": 0.3
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "harp": 0.7,
+    "bow": 0.7,
+    "pad": 0.5,
+    "bass": 0.6,
+    "leaf": 0.7,
+    "kal": 0.5
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "C",
+   "chords": "@b @c",
+   "layers": {
+    "lead": 1,
+    "harp": 0.8,
+    "bow": 0.8,
+    "pad": 0.5,
+    "bass": 0.6,
+    "leaf": 0.8,
+    "kal": 0.6
+   },
+   "melody": "b c",
+   "xform": {
+    "orn": 0.25
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "harp": 0.7,
+    "bow": 0.7,
+    "pad": 0.5,
+    "bass": 0.6,
+    "leaf": 0.7,
+    "kal": 0.5
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "G | D",
+   "layers": {
+    "harp": 0.4,
+    "bow": 0.6,
+    "pad": 0.4,
+    "leaf": 0.5,
+    "kal": 0.3
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Tracks",
+    "value": 18,
+    "how": "count of scores in scores/*/"
+  },
+  {
+    "label": "Total length",
+    "value": "37:48",
+    "how": "sum of the decoded loop lengths"
+  },
+  {
+    "label": "Boss themes",
+    "value": 5,
+    "how": "tracks written for a boss fight"
+  },
+  {
+    "label": "Worst loop seam",
+    "value": 0.698,
+    "how": "largest step across the wrap divided by the largest step beside it; under 1.5 is clean"
+  },
+  {
+    "label": "Highest peak",
+    "value": -2.81,
+    "how": "dBFS of the decoded OGG; below 0 means no clipping"
+  },
+  {
+    "label": "OGG size",
+    "value": "23966 KB",
+    "how": "sum of site/audio/*.ogg"
+  }
+]

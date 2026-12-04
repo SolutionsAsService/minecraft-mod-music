@@ -1,0 +1,162 @@
+{
+ "meta": {
+  "id": "asgard_barrow",
+  "title": "Barrow of the Draugr",
+  "game": "Asgard",
+  "role": "Underground: barrows and the dead",
+  "description": "A very slow 4/4 in C aeolian: a bowed drone, a pedal bass and a bowed line with long rests, one dry tick, the room doing the rest. It is meant to be mostly quiet."
+ },
+ "tempo": 46,
+ "meter": 4,
+ "key": "C",
+ "mode": "aeolian",
+ "seed": "asgard_barrow",
+ "motif": "5 6 5 4",
+ "room": {
+  "rt60": 5.0,
+  "wet": 1.0
+ },
+ "master": {
+  "lufs": -23,
+  "tape": 0.35
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "bowed",
+   "pan": 0.15,
+   "send": 0.7,
+   "gain": 0.85
+  },
+  "drone": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 36,
+   "n": 2,
+   "send": 0.55,
+   "gain": 0.75
+  },
+  "pad": {
+   "role": "pad",
+   "inst": "pad",
+   "center": 48,
+   "n": 3,
+   "send": 0.6,
+   "gain": 0.4
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r - - -",
+   "send": 0.2,
+   "gain": 0.65
+  },
+  "tick": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "- - - - - - t -",
+   "send": 0.4,
+   "gain": 0.3
+  },
+  "glass": {
+   "role": "sparkle",
+   "inst": "glass",
+   "density": 0.25,
+   "center": 76,
+   "send": 0.9,
+   "gain": 0.35
+  }
+ },
+ "phrases": {
+  "a": "5:3 r:1 | 6:2 5:2 | 4:3 r:1 | 3:4",
+  "b": "1:2 3:2 | 5:3 4:1 | 3:2 1:2 | 1:4",
+  "c": "1':3 7:1 | 6:2 5:2 | 4:2 3:2 | 2:4"
+ },
+ "progs": {
+  "a": "Cm | Ab | Fm | Cm",
+  "b": "Cm | Bb | Ab | Gsus4",
+  "c": "Cm | Ab | Fm | G"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "Cm | Ab",
+   "layers": {
+    "drone": 0.7,
+    "pad": 0.4,
+    "glass": 0.4
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 0.8,
+    "drone": 0.7,
+    "pad": 0.4,
+    "bass": 0.5,
+    "glass": 0.4
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "drone": 0.8,
+    "pad": 0.5,
+    "bass": 0.6,
+    "tick": 0.5,
+    "glass": 0.6
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "C",
+   "chords": "@b @c",
+   "layers": {
+    "lead": 1,
+    "drone": 0.9,
+    "pad": 0.5,
+    "bass": 0.6,
+    "tick": 0.7,
+    "glass": 0.8
+   },
+   "melody": "b c",
+   "xform": {
+    "orn": 0.25
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "drone": 0.8,
+    "pad": 0.5,
+    "bass": 0.6,
+    "tick": 0.5,
+    "glass": 0.6
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "Cm | Cm",
+   "layers": {
+    "drone": 0.7,
+    "pad": 0.4,
+    "glass": 0.4
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}

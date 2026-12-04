@@ -1,0 +1,163 @@
+{
+ "meta": {
+  "id": "khemet_offering",
+  "title": "Offering at the Altar",
+  "game": "Khemet",
+  "role": "Shrines and altars: the gods of Khemet",
+  "description": "A swaying 6-beat in G dorian for the shrines: harp and kalimba turning over a hand-drum, a wooden flute that answers itself."
+ },
+ "tempo": 92,
+ "meter": 6,
+ "key": "G",
+ "mode": "dorian",
+ "seed": "khemet_offering",
+ "motif": "5 4 3 2 1",
+ "room": {
+  "rt60": 2.2,
+  "wet": 0.8
+ },
+ "master": {
+  "lufs": -19,
+  "tape": 0.2
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "wflute",
+   "pan": 0.1,
+   "send": 0.45,
+   "gain": 0.9
+  },
+  "harp": {
+   "role": "arp",
+   "inst": "harp",
+   "center": 55,
+   "n": 4,
+   "pattern": "0 1 2 1 2 3",
+   "sub": 1,
+   "send": 0.45,
+   "gain": 0.55
+  },
+  "kal": {
+   "role": "arp",
+   "inst": "kalimba",
+   "center": 67,
+   "n": 4,
+   "pattern": "2 - 3 - 1 -",
+   "sub": 1,
+   "send": 0.6,
+   "gain": 0.4
+  },
+  "pad": {
+   "role": "pad",
+   "inst": "pad",
+   "center": 50,
+   "n": 4,
+   "send": 0.5,
+   "gain": 0.5
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "send": 0.15,
+   "gain": 0.7
+  },
+  "drum": {
+   "role": "perc",
+   "sub": 1,
+   "pattern": "k - - b - s",
+   "send": 0.25,
+   "gain": 0.4
+  }
+ },
+ "phrases": {
+  "a": "5:1 4:1 3:1 2:1 1:2 | 4:1.5 3:.5 4:1 5:3 | 3:1 2:1 1:1 2:1 3:2 | 2:3 1:3",
+  "b": "5:3 4:1 3:1 2:1 | 3:3 5:3 | 4:1.5 3:.5 2:1 3:1 5:2 | 1:3 5,:3",
+  "c": "1':3 7:1 5:2 | 5:3 4:3 | 3:2 5:2 3:2 | 1:6"
+ },
+ "progs": {
+  "a": "Gm | C | Gm | F",
+  "b": "Bb | F | C | Gm",
+  "c": "Gm | C | Bb | Gm"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "Gm | C",
+   "layers": {
+    "harp": 0.5,
+    "pad": 0.5
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "harp": 0.6,
+    "kal": 0.4,
+    "pad": 0.4,
+    "bass": 0.5
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "harp": 0.7,
+    "kal": 0.6,
+    "pad": 0.5,
+    "bass": 0.6,
+    "drum": 0.6
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "C",
+   "chords": "@b @c",
+   "layers": {
+    "lead": 1,
+    "harp": 0.8,
+    "kal": 0.7,
+    "pad": 0.5,
+    "bass": 0.6,
+    "drum": 0.7
+   },
+   "melody": "b c",
+   "xform": {
+    "orn": 0.25
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "harp": 0.7,
+    "kal": 0.6,
+    "pad": 0.5,
+    "bass": 0.6,
+    "drum": 0.6
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "Gm | Gm",
+   "layers": {
+    "harp": 0.5,
+    "pad": 0.5
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}

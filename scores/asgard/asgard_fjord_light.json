@@ -1,0 +1,178 @@
+{
+ "meta": {
+  "id": "asgard_fjord_light",
+  "title": "Fjord at First Light",
+  "game": "Asgard",
+  "role": "Overworld, day: cold water and long hills",
+  "description": "A clear 4/4 in E dorian: a wooden flute over a kalimba and a bowed drone, a soft kick like oars. The raised sixth keeps the cold from turning sad."
+ },
+ "tempo": 70,
+ "meter": 4,
+ "key": "E",
+ "mode": "dorian",
+ "seed": "asgard_fjord_light",
+ "motif": "5 3 1",
+ "room": {
+  "rt60": 2.8,
+  "wet": 0.85
+ },
+ "master": {
+  "lufs": -20,
+  "tape": 0.2
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "wflute",
+   "pan": 0.15,
+   "send": 0.5,
+   "gain": 0.9
+  },
+  "kal": {
+   "role": "arp",
+   "inst": "kalimba",
+   "center": 64,
+   "n": 4,
+   "pattern": "0 2 1 3 2 1 3 1",
+   "sub": 2,
+   "send": 0.5,
+   "gain": 0.5
+  },
+  "bow": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 45,
+   "n": 3,
+   "send": 0.45,
+   "gain": 0.65
+  },
+  "pad": {
+   "role": "pad",
+   "inst": "pad",
+   "center": 52,
+   "n": 4,
+   "send": 0.5,
+   "gain": 0.4
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r - - 5",
+   "send": 0.15,
+   "gain": 0.7
+  },
+  "oar": {
+   "role": "perc",
+   "sub": 1,
+   "pattern": "k - - -",
+   "send": 0.25,
+   "gain": 0.4
+  },
+  "spark": {
+   "role": "sparkle",
+   "inst": "glass",
+   "density": 0.3,
+   "center": 80,
+   "send": 0.8,
+   "gain": 0.35
+  }
+ },
+ "phrases": {
+  "a": "5:2 3:1 1:1 | 4:2 5:1 6:1 | 5:2 3:1 2:1 | 1:4",
+  "b": "3:2 4:1 5:1 | 6:2 5:1 4:1 | 3:2 2:1 1:1 | 2:4",
+  "c": "1':2 7:1 6:1 | 5:2 3:1 5:1 | 6:2 5:1 4:1 | 3:4"
+ },
+ "progs": {
+  "a": "Em | A | Em | D",
+  "b": "G | D | Em | Bm",
+  "c": "Em | G | A | Em"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "Em | A",
+   "layers": {
+    "kal": 0.5,
+    "bow": 0.6,
+    "pad": 0.4,
+    "spark": 0.4
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "kal": 0.6,
+    "bow": 0.6,
+    "pad": 0.4,
+    "bass": 0.5,
+    "spark": 0.4
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "kal": 0.7,
+    "bow": 0.7,
+    "pad": 0.5,
+    "bass": 0.6,
+    "oar": 0.5,
+    "spark": 0.6
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "C",
+   "chords": "@b @c",
+   "layers": {
+    "lead": 1,
+    "kal": 0.8,
+    "bow": 0.7,
+    "pad": 0.5,
+    "bass": 0.6,
+    "oar": 0.6,
+    "spark": 0.7
+   },
+   "melody": "b c",
+   "xform": {
+    "orn": 0.25
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "kal": 0.7,
+    "bow": 0.7,
+    "pad": 0.5,
+    "bass": 0.6,
+    "oar": 0.5,
+    "spark": 0.6
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "Em | D",
+   "layers": {
+    "kal": 0.5,
+    "bow": 0.6,
+    "pad": 0.4,
+    "spark": 0.4
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}

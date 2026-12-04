@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .bg{fill:#ece8dc}.ink{fill:#14110d}.a{fill:#1b6b86}.b{fill:#c0532a}.c{fill:#b3261e}
+    @media (prefers-color-scheme: dark){.bg{fill:#14110d}.ink{fill:#ece8dc}.a{fill:#4fb6d4}.b{fill:#e8855a}.c{fill:#e8574d}}
+  </style>
+  <rect class="bg" width="32" height="32" rx="4"/>
+  <path class="ink" d="M3 3h26v4H3z"/>
+  <path class="a" d="M5 11h22v4H5z"/>
+  <path class="b" d="M5 17h22v4H5z"/>
+  <path class="c" d="M5 23h22v4H5z"/>
+</svg>

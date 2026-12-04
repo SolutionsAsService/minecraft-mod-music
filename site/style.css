@@ -1,0 +1,131 @@
+/* Minecraft Music: a cut-paper poster, one stock per mode. Same skeleton as Terraria Music (tapes glued onto printed spectrograms),
+   but Khemet is papyrus and lapis, Olympia is marble and terracotta, Asgard is slate and rune red. Themes are CSS variables on body.m-* and .col-*. */
+:root{--paper:#ece8dc;--paper2:#ddd7c6;--ink:#14110d;--mute:#554d42;--spot:#7a4a1c;--spot2:#d9a521;--head:var(--ink);--r:2px}
+body.m-khemet,.col-khemet{--paper:#e9d8a6;--paper2:#dcc787;--ink:#0b2a3a;--mute:#4d4a3a;--spot:#1b6b86;--spot2:#d9a521}
+body.m-olympia,.col-olympia{--paper:#efece4;--paper2:#e0dccf;--ink:#0e2a4a;--mute:#4a5566;--spot:#c0532a;--spot2:#1f6fb2}
+body.m-asgard,.col-asgard{--paper:#dee3e4;--paper2:#c9d0d2;--ink:#1b1413;--mute:#4b4846;--spot:#b3261e;--spot2:#6fa9bd}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;
+ background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.2px);background-size:7px 7px}
+body.m-khemet{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 0 1px,transparent 1px 9px),radial-gradient(color-mix(in srgb,var(--ink) 8%,transparent) 1px,transparent 1.2px);background-size:auto,7px 7px}
+body.m-olympia{background-image:linear-gradient(115deg,transparent 40%,color-mix(in srgb,var(--ink) 5%,transparent) 41%,transparent 43%),linear-gradient(62deg,transparent 60%,color-mix(in srgb,var(--ink) 4%,transparent) 61%,transparent 62.5%);background-size:420px 420px,310px 310px}
+body.m-asgard{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 4%,transparent) 0 2px,transparent 2px 14px)}
+a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--spot);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:0}
+code{font:.9em/1 ui-monospace,Consolas,monospace;background:var(--paper2);padding:.12em .35em}
+pre{background:var(--ink);color:var(--paper);padding:1rem;overflow:auto;font-size:.82rem;line-height:1.45}
+pre code{background:none;padding:0;font-size:inherit}
+h1,h2,.brand,.kicker,.top nav a{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Condensed",sans-serif;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:1.5rem;margin:0 0 .4rem}
+.kicker{font-size:.95rem;color:var(--spot);margin:0 0 .2rem;letter-spacing:.12em}
+.kicker a{color:inherit}
+.lede{font-size:1.15rem;max-width:44rem;margin:.6rem 0 0}
+.small,small{color:var(--mute);font-size:.9rem}
+/* chrome: each mode's header edge is its own border */
+.top{display:flex;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding:.5rem 1rem;flex-wrap:wrap;border-bottom:4px solid var(--ink)}
+body.m-khemet .top{border-bottom:0;padding-bottom:calc(.5rem + 14px);background:linear-gradient(var(--ink),var(--ink)) bottom/100% 4px no-repeat,conic-gradient(from 135deg at 50% 100%,var(--spot) 0 90deg,transparent 0) bottom/14px 10px repeat-x}
+body.m-olympia .top{border-bottom:0;padding-bottom:calc(.5rem + 16px);background:linear-gradient(var(--ink),var(--ink)) bottom/100% 4px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='12' viewBox='0 0 32 12'><path d='M0 11V1h12v8H4V5h4' fill='none' stroke='%23c0532a' stroke-width='2'/><path d='M16 11V1h12v8h-8V5h4' fill='none' stroke='%23c0532a' stroke-width='2'/></svg>") bottom 6px left/32px 12px repeat-x}
+body.m-asgard .top{border-bottom:0;padding-bottom:calc(.5rem + 12px);background:linear-gradient(var(--ink),var(--ink)) bottom/100% 4px no-repeat,repeating-linear-gradient(135deg,var(--spot) 0 6px,transparent 6px 12px) bottom 8px left/100% 5px no-repeat}
+.brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-size:1.2rem;line-height:1}
+.brand b{background:var(--ink);color:var(--paper);margin-left:.3em;padding:.1em .3em;font-weight:400;transform:rotate(-2deg);display:inline-block}
+.brand:hover{background:none;color:var(--ink)}
+.top nav{display:flex;flex-wrap:wrap}
+.top nav a{text-decoration:none;padding:.55rem .65rem;min-height:44px;display:inline-flex;align-items:center;font-size:1rem}
+.top nav a[aria-current=page]{background:var(--ink);color:var(--paper)}
+.top nav .n-khemet:not([aria-current]){box-shadow:inset 0 -4px 0 #1b6b86}
+.top nav .n-olympia:not([aria-current]){box-shadow:inset 0 -4px 0 #c0532a}
+.top nav .n-asgard:not([aria-current]){box-shadow:inset 0 -4px 0 #b3261e}
+main{max-width:1240px;margin:0 auto;padding:0 1rem 3rem}
+.foot{max-width:1240px;margin:0 auto;padding:1.2rem 1rem 3rem;border-top:4px solid var(--ink)}
+.foot p{margin:.3rem 0;max-width:52rem}
+/* hero */
+.hero{padding:1rem 0 .6rem}
+h1{margin:0;line-height:.86}
+.hero h1{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.15em .3em;font-size:clamp(2.8rem,9.4vw,7rem)}
+.hero .w1{display:inline-block;transform:rotate(-1.2deg)}
+.hero .w2{display:inline-block;background:var(--ink);color:var(--paper);padding:0 .12em;transform:rotate(1.4deg);box-shadow:.06em .06em 0 #c0532a,.12em .12em 0 #1b6b86}
+.hero .lede{margin-top:.8rem}
+.loopctl{margin:.6rem 0 0;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.loopctl button{font:inherit;font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:var(--paper2);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:.5rem .9rem;min-height:44px;cursor:pointer}
+.loopctl button[aria-pressed=false]{background:var(--ink);color:var(--paper)}
+/* the wall of tapes: three columns, each its own stock */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.2rem;align-items:start;margin-top:.6rem}
+.col{background:var(--paper);padding:.6rem .6rem .8rem;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);position:relative}
+.col:nth-child(1){transform:rotate(-.35deg)}.col:nth-child(2){transform:rotate(.25deg)}.col:nth-child(3){transform:rotate(-.2deg)}
+.col .emblem{position:absolute;right:.5rem;top:.4rem;opacity:.95}
+.col h2{font-size:1.3rem;border-bottom:3px solid var(--ink);margin:0 0 .5rem;padding:.1rem 3.8rem .25rem 0;min-height:3.4rem}
+.col h2 a{text-decoration:none;display:block}
+.col h2 small{display:block;font-family:Georgia,serif;text-transform:none;letter-spacing:0;font-size:.85rem}
+.tapes{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.tape{display:grid;grid-template-columns:46px minmax(0,40%) minmax(0,1fr);align-items:stretch;min-height:58px;background:var(--paper2);box-shadow:3px 3px 0 var(--ink);border:2px solid var(--ink)}
+.tape:nth-child(odd){transform:rotate(-.25deg)}.tape:nth-child(even){transform:rotate(.2deg)}
+.pl{border:0;border-right:2px solid var(--ink);background:var(--spot);color:#fff;cursor:pointer;display:grid;place-items:center;min-height:48px;padding:0}
+.tape-khemet .pl{background:#1b6b86}.tape-olympia .pl{background:#c0532a}.tape-asgard .pl{background:#b3261e}
+.pl:hover{filter:brightness(1.15)}
+.ico{width:0;height:0;border-left:15px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.pl[aria-pressed=true] .ico{width:14px;height:16px;border:0;border-left:5px solid currentColor;border-right:5px solid currentColor;margin-left:0}
+.lab{display:flex;flex-direction:column;justify-content:center;padding:.25rem .5rem;background:var(--paper);border-right:2px solid var(--ink);min-width:0}
+.ti{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:1rem;line-height:1.05;text-decoration:none;overflow-wrap:anywhere}
+.me{font-size:.72rem;color:var(--mute);line-height:1.25;margin-top:.15rem}
+.cue{color:var(--ink);font-family:Impact,sans-serif;font-weight:400;letter-spacing:.05em;text-transform:uppercase}
+.strip{position:relative;background-size:100% 100%;background-color:var(--paper);image-rendering:pixelated;cursor:pointer;min-height:48px;touch-action:pan-y}
+.head{position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--ink);box-shadow:0 0 0 1px var(--paper);pointer-events:none;opacity:0}
+.tape.on .head{opacity:1}
+.tape.on{box-shadow:3px 3px 0 var(--spot2),3px 3px 0 2px var(--ink)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1.8rem;border-top:4px solid var(--ink);padding-top:1rem}
+.cols3 article:nth-child(2){transform:rotate(.4deg)}
+.cols3 p{margin:.2rem 0}
+/* inner pages */
+.gamehead,.trackhead{padding:1.2rem 0 .6rem;border-bottom:4px solid var(--ink);margin-bottom:1rem;display:flex;gap:1rem;align-items:flex-end;justify-content:space-between}
+.gh-text{min-width:0}
+.gamehead h1,.trackhead h1{font-size:clamp(2.4rem,7.5vw,5.2rem)}
+.emblem{flex:none;max-width:30vw;height:auto}
+.emblem *{stroke-linejoin:round}
+.gamehead-khemet h1,.trackhead-khemet h1{text-shadow:.04em .04em 0 var(--spot2);text-decoration:underline;text-decoration-color:var(--spot);text-decoration-thickness:.1em}
+.gamehead-olympia h1,.trackhead-olympia h1{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:700;letter-spacing:.14em;border-bottom:.08em double var(--spot);display:inline-block;padding-bottom:.08em;line-height:1}
+.gamehead-asgard h1,.trackhead-asgard h1{display:inline-block;background:var(--ink);color:var(--paper);padding:.04em .14em .1em;transform:rotate(-1deg);box-shadow:.05em .05em 0 var(--spot)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:1.4rem}
+.card .tape{grid-template-columns:48px minmax(0,34%) minmax(0,1fr);min-height:84px;margin-bottom:.4rem}
+.card p{margin:.3rem 0}
+.stage .tape{min-height:120px;grid-template-columns:56px minmax(0,26%) minmax(0,1fr)}
+.stage .strip{min-height:120px}
+.form{list-style:none;display:flex;margin:.5rem 0 0;padding:0;border:2px solid var(--ink)}
+.form li{display:flex;flex-direction:column;padding:.25rem .4rem;border-right:2px solid var(--ink);font-size:.8rem;min-width:0;background:var(--paper)}
+.form li:last-child{border-right:0}.form li:nth-child(even){background:var(--paper2)}
+.form span{font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}.form em{color:var(--mute);font-style:normal}
+.facts{margin-top:1.2rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:0 0 1rem}
+dl div{border:2px solid var(--ink);padding:.4rem .6rem;background:var(--paper2)}
+dt{font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;color:var(--spot)}
+dd{margin:0;font-size:1.2rem}
+.dl a{font-weight:700}
+.use{margin-top:1rem;border-top:4px solid var(--ink);padding-top:.8rem}
+.prose{max-width:50rem}
+.prose h2{margin-top:1.6rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:2px solid var(--ink);padding:.4rem .6rem;text-align:left;vertical-align:top}
+thead th{background:var(--ink);color:var(--paper);font-family:Impact,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.05em}
+tbody th{background:var(--paper2);font-weight:700}
+/* narrower screens: the wall becomes one column per mode, stacked */
+@media (max-width:1020px){
+ .wall{grid-template-columns:1fr;gap:1.1rem}
+ .col .emblem{width:64px;height:64px}
+ .cols3{grid-template-columns:1fr}
+ .tape{grid-template-columns:46px minmax(0,36%) minmax(0,1fr)}
+}
+@media (max-width:520px){
+ .top{padding:.2rem .5rem}.top nav a{padding:.4rem .42rem;min-height:44px;font-size:.88rem}
+ .brand span{display:none}
+ .hero{padding:.4rem 0 .35rem}.hero h1{font-size:clamp(2.2rem,12.5vw,3.4rem)}
+ .tapes{gap:.35rem}
+ .tape{grid-template-columns:44px minmax(0,46%) minmax(0,1fr);min-height:48px}
+ .pl{min-height:44px}.strip{min-height:44px}
+ .lab{padding:.1rem .4rem}.ti{font-size:.9rem}
+ .gamehead,.trackhead{align-items:flex-start}.emblem{width:70px;height:70px}
+ .stage .tape{grid-template-columns:48px minmax(0,34%) minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.tape,.col{transform:none!important}}

@@ -1,0 +1,30 @@
+# DESIGN-LOG: Minecraft Music front-end and library
+
+Run: DADA, Full scope for the site (new repository), Adaptive mode (the work serves players and modders). Bounded by the owner's "never stall" rule: one build-and-look round after the first full build, open items logged.
+**Honest status:** the panel was one author writing the seats in turn, not independent agents, and no ledger import was run, so S2 and S3 are **not met**; this is an incomplete run in the DADA sense. The measurements below are real, and the music has not been listened to.
+
+## Traversal plan
+- Seed: Stance *a site is a thing you use* (the player is the point), carried over from Terraria Music so the two libraries read as siblings; Rules *one grid*, *real type scale*; Breaker *cut-paper collage*: every mode is a different paper stock glued onto the same page.
+- Mode identity (each its own front end, one skeleton):
+  - **Khemet**: papyrus stock with fibre lines, lapis and gold, a stepped-triangle header edge, a sun-over-pyramid cut-out, a misregistered gold shadow under the title.
+  - **Olympia**: marble stock with faint veining, navy and terracotta, a Greek-key meander header edge, a pediment-and-columns cut-out, a wide-tracked serif title with a double rule.
+  - **Asgard**: slate stock with diagonal hatching, near-black and rune red, a hatched header edge, a rune-like stamp (a staff with branches over a chevron), the title as a tilted black block.
+- Form chosen: **the wall**: three columns, one per mode, each its own stock, six tapes each (play button, label with its cue, its own printed spectrogram in the mode's colours). Tapes link to a track page; the strip seeks; a Loop / Play-on button chooses between looping one track and running down the column.
+- Music: six cues per mode (day, night, shrine, underground, boss, boss or special), chosen from each mod's real content (boss bars exist for the Forgotten Pharaoh, the Sun Pharaoh, the Minotaur and Fenrir; the Jotunn and the Draugr Lord have none and the page says so). Modes and metres differ per track so the library does not sound like one piece in three costumes.
+
+## Moves
+| | Move | Result |
+|---|---|---|
+| M1 | 18 scores written, rendered at 44.1 kHz | all under -1 dBFS peak, seams 0.09 to 0.70 (under 1.5 is clean), 1:28 to 3:08 |
+| M2 | Wall as hero, themed per column via CSS variables | complete at 1280 x 900; columns collapse to a stack at 1020 px |
+| M3 | Mobile check at 375 x 812 | first build overflowed sideways (scrollWidth 435: the no-wrap hero title); fixed, now 375 |
+| M4 | Player: one audio element, tape toggles, strip seeks, loop or play-on | headless browser: play, playhead 2.7 percent after 2 s, play-on advanced to the next tape (needed a server with byte ranges; Python's `http.server` has none) |
+| M5 | Copy audit | three descriptions overclaimed (one said "no minor third anywhere" over a score with Em and Am chords); rewritten |
+
+## Compliance
+- Figures re-measured by `tools/check_site.py` after the last build; boss-bar claims checked against the mod sources when they sit beside this repo.
+- Not done: independent critics, ledger import, a human grade, a listening test, a screen-reader pass, a dark page theme (the favicon has one), a compiled in-game wiring in any mod.
+- The Impact font is not installed on the build machine, so screenshots here used the fallback sans; the intended condensed headline face is a system-font stack and shows on machines that have it.
+
+## Open items
+Wire the tracks into the three mods (client music tick: time, biome, structure, boss bar); a dark page theme; MP3 fallback for old Safari (needs ffmpeg); more cues (rain, nether, sailing, Atlantis); a listening pass by a person.

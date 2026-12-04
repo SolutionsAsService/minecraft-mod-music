@@ -1,0 +1,214 @@
+{
+ "meta": {
+  "id": "asgard_frost_hall",
+  "title": "Hall of the Frost Giant",
+  "game": "Asgard",
+  "role": "Boss: the Jotunn and the Draugr Lord",
+  "description": "A heavy 4/4 in F aeolian: slow, wide kicks, a bowed drone as low as it will go, a music box that does not belong in the hall and a flute that answers the giant."
+ },
+ "tempo": 78,
+ "meter": 4,
+ "key": "F",
+ "mode": "aeolian",
+ "seed": "asgard_frost_hall",
+ "motif": "1 1 3 5",
+ "room": {
+  "rt60": 3.0,
+  "wet": 0.75
+ },
+ "master": {
+  "lufs": -16,
+  "tape": 0.12
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "wflute",
+   "pan": 0.1,
+   "send": 0.4,
+   "gain": 0.9
+  },
+  "box": {
+   "role": "arp",
+   "inst": "musicbox",
+   "center": 69,
+   "n": 3,
+   "pattern": "0 - 1 - 2 - 1 -",
+   "sub": 2,
+   "send": 0.7,
+   "gain": 0.4
+  },
+  "bow": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 41,
+   "n": 3,
+   "send": 0.35,
+   "gain": 0.8
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r - - - r - 5 -",
+   "sub": 2,
+   "send": 0.1,
+   "gain": 0.95
+  },
+  "kick": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "k - - - - - k -",
+   "send": 0.15,
+   "gain": 0.95
+  },
+  "shk": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "- - s - - - s s",
+   "send": 0.15,
+   "gain": 0.3
+  },
+  "glass": {
+   "role": "sparkle",
+   "inst": "glass",
+   "density": 0.3,
+   "center": 78,
+   "send": 0.85,
+   "gain": 0.3
+  }
+ },
+ "phrases": {
+  "a": "1:1.5 1:.5 3:1 5:1 | 6:2 5:1 3:1 | 4:1.5 3:.5 2:1 3:1 | 1:4",
+  "b": "5:2 6:1 7:1 | 1':2 7:1 5:1 | 6:2 5:1 4:1 | 5:4",
+  "c": "1':2 3':2 | 2':2 1':2 | 7:2 5:2 | 1:4"
+ },
+ "progs": {
+  "a": "Fm | Db | Eb | Fm",
+  "b": "Cm | Ab | Db | C",
+  "c": "Fm | Eb | Cm | Fm"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "Fm | Db",
+   "layers": {
+    "box": 0.4,
+    "bow": 0.7,
+    "bass": 0.5,
+    "kick": 0.5,
+    "glass": 0.3
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "box": 0.4,
+    "bow": 0.8,
+    "bass": 0.9,
+    "kick": 1,
+    "shk": 0.5,
+    "glass": 0.3
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "box": 0.6,
+    "bow": 0.9,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "glass": 0.5
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "break",
+   "chords": "@b",
+   "layers": {
+    "box": 0.4,
+    "bow": 0.7,
+    "bass": 0.5,
+    "kick": 0.5,
+    "glass": 0.3
+   },
+   "melody": "b",
+   "xform": {
+    "thin": 0.4
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "box": 0.6,
+    "bow": 0.9,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "glass": 0.5
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "B2",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "box": 0.7,
+    "bow": 1,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.9,
+    "glass": 0.7
+   },
+   "melody": "c a",
+   "xform": {
+    "orn": 0.3
+   }
+  },
+  {
+   "name": "peak",
+   "chords": "@c @b",
+   "layers": {
+    "lead": 1,
+    "box": 0.7,
+    "bow": 1,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.9,
+    "glass": 0.7
+   },
+   "melody": "c b",
+   "xform": {
+    "oct": 1,
+    "orn": 0.35
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "Fm | C",
+   "layers": {
+    "box": 0.4,
+    "bow": 0.7,
+    "bass": 0.5,
+    "kick": 0.5,
+    "glass": 0.3
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}

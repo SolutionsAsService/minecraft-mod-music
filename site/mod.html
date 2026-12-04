@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In a mod · Minecraft Music</title>
+<meta name="description" content="How to drop the Minecraft Music tracks into a Fabric mod: export, sounds.json, sound events.">
+<link rel="canonical" href="https://minecraft-music.shadw.app/mod">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ece3cf">
+<meta property="og:type" content="website">
+<meta property="og:title" content="In a mod · Minecraft Music">
+<meta property="og:description" content="How to drop the Minecraft Music tracks into a Fabric mod: export, sounds.json, sound events.">
+<meta property="og:url" content="https://minecraft-music.shadw.app/mod">
+<meta property="og:image" content="https://minecraft-music.shadw.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="m-all">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Minecraft Music, home"><img src="favicon.svg" width="28" height="28" alt=""><span>MINECRAFT<b>MUSIC</b></span></a>
+  <nav aria-label="Main"><a href="index.html" class="n-index">Wall</a><a href="khemet.html" class="n-khemet">Khemet</a><a href="olympia.html" class="n-olympia">Olympia</a><a href="asgard.html" class="n-asgard">Asgard</a><a href="mod.html" aria-current=page class="n-mod">In a mod</a><a href="scores.html" class="n-scores">Scores</a><a href="about.html" class="n-about">About</a></nav>
+</header>
+<main id="main">
+<section class="gamehead"><div class="gh-text"><p class="kicker">Fabric 1.21.4</p><h1>In a mod</h1><p class="lede">The tracks are plain OGG Vorbis files. A mod needs them under its own namespace, a <code>sounds.json</code> that names them, and a sound event the code can play.</p></div></section>
+<section class="prose">
+<h2>1. Export</h2>
+<pre><code>pip install numpy pillow soundfile
+PYTHONPATH=tools python3 tools/build.py
+python3 tools/export_pack.py            # writes export/&lt;modid&gt;/assets/&lt;modid&gt;/...</code></pre>
+<p>One folder per mod: <code>export/khemet</code>, <code>export/olympia</code>, <code>export/asgard</code>. Copy the <code>assets</code> folder into the mod's <code>src/main/resources</code>. The OGG files go to <code>assets/&lt;modid&gt;/sounds/music/</code> and every one is declared with <code>"stream": true</code>, which is how Minecraft wants long music.</p>
+<h2>2. The sounds.json it writes (Khemet, two of its six)</h2>
+<pre><code>{
+  &quot;music.khemet_nile_dawn&quot;: {
+    &quot;category&quot;: &quot;music&quot;,
+    &quot;sounds&quot;: [
+      {
+        &quot;name&quot;: &quot;khemet:music/khemet_nile_dawn&quot;,
+        &quot;stream&quot;: true
+      }
+    ]
+  },
+  &quot;music.khemet_night_of_nut&quot;: {
+    &quot;category&quot;: &quot;music&quot;,
+    &quot;sounds&quot;: [
+      {
+        &quot;name&quot;: &quot;khemet:music/khemet_night_of_nut&quot;,
+        &quot;stream&quot;: true
+      }
+    ]
+  }
+}</code></pre>
+<h2>3. Register the events and start a track (a sketch)</h2>
+<p>This is the shape of it with the official Mojang mappings the three mods use. It has <strong>not been compiled</strong> against 1.21.4 here; treat it as a starting point and let the compiler correct the names.</p>
+<pre><code>// register once, in the mod initializer
+public static final SoundEvent FORGOTTEN_PHARAOH = register("music.khemet_forgotten_pharaoh");
+static SoundEvent register(String path) {
+    ResourceLocation id = ResourceLocation.fromNamespaceAndPath("khemet", path);
+    return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+}
+
+// on the client, when the boss bar appears
+Minecraft.getInstance().getMusicManager().startPlaying(
+    new Music(Holder.direct(FORGOTTEN_PHARAOH), 0, 0, true));</code></pre>
+<p>The Minotaur, Fenrir and both pharaohs have a boss bar, which is the natural trigger. Day, night, shrine and underground tracks need a small client tick that looks at time, biome and nearby structure or altar blocks; the intended trigger for each track is on its page.</p>
+<h2>What is checked, and what is not</h2>
+<ul><li><strong>Checked</strong> (<code>tools/check_site.py</code>): every exported file exists, is an Ogg, and is named in <code>sounds.json</code>; every <code>sounds.json</code> name resolves to a file.</li>
+<li><strong>Not checked</strong>: that Minecraft loads these files and plays them, that the Java above compiles, and that the loop sounds right as one-shot background music.</li></ul>
+</section>
+</main>
+<footer class="foot">
+  <p>Scores by SolutionsAsService, rendered by <code>gdmusic</code> (deterministic: the same score is always the same audio). Not affiliated with Mojang or Microsoft. Minecraft is a trademark of its owner.</p>
+  <p class="small">Every figure on this site is computed from the scores and the rendered audio. How a track <em>sounds</em>, and how it plays in the game, is unverified until a person has heard it there.</p>
+</footer>
+<script src="player.js" defer></script>
+</body>
+</html>

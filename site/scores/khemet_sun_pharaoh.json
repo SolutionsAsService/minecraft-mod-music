@@ -1,0 +1,209 @@
+{
+ "meta": {
+  "id": "khemet_sun_pharaoh",
+  "title": "The Sun Pharaoh",
+  "game": "Khemet",
+  "role": "Boss: the Sun Pharaoh",
+  "description": "A fast 4/4 that starts in D harmonic minor and turns to D major when the sun rises over the arena: the same drum, the same flute, the melody now in the major."
+ },
+ "tempo": 128,
+ "meter": 4,
+ "key": "D",
+ "mode": "harmonic_minor",
+ "seed": "khemet_sun_pharaoh",
+ "motif": "5 1 3",
+ "room": {
+  "rt60": 1.6,
+  "wet": 0.5
+ },
+ "master": {
+  "lufs": -15,
+  "tape": 0.08
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "wflute",
+   "pan": 0.1,
+   "send": 0.3,
+   "gain": 0.9
+  },
+  "dbl": {
+   "role": "double",
+   "inst": "bowed",
+   "delay": 0.0,
+   "steps": -2,
+   "min_dur": 1.0,
+   "send": 0.3,
+   "gain": 0.55
+  },
+  "bow": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 45,
+   "n": 3,
+   "send": 0.3,
+   "gain": 0.7
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r r 5 r r r o r",
+   "sub": 2,
+   "send": 0.1,
+   "gain": 0.95
+  },
+  "kick": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "k - k - k - - k",
+   "send": 0.1,
+   "gain": 0.95
+  },
+  "shk": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "s s - s s - s s",
+   "send": 0.1,
+   "gain": 0.3
+  },
+  "harp": {
+   "role": "arp",
+   "inst": "harp",
+   "center": 62,
+   "n": 4,
+   "pattern": "0 1 2 3 2 1 2 1",
+   "sub": 2,
+   "send": 0.25,
+   "gain": 0.5
+  }
+ },
+ "phrases": {
+  "a": "1:1 3:1 5:2 | 6:1 5:1 4:2 | 4:1 3:1 2:2 | 5:1 7:1 1':2",
+  "b": "5:1.5 6:.5 5:1 3:1 | 4:2 3:1 2:1 | 1:1 2:1 3:1 5:1 | 7:2 5:2",
+  "c": "1':1 7:1 6:1 5:1 | 4:2 5:1 6:1 | 5:2 4:1 3:1 | 2:1 7,:1 5,:2",
+  "m": "5:1 1':1 3':2 | 2':1 1':1 5:2 | 6:1 5:1 3:2 | 2:1 1:3",
+  "m2": "3':2 2':1 1':1 | 7:2 5:2 | 6:1 7:1 1':2 | 1':4"
+ },
+ "progs": {
+  "a": "Dm | Bb | Gm | A",
+  "b": "Bb | A | Dm | A",
+  "c": "Gm | Dm | Bb | A",
+  "m": "D | A | Bm | G",
+  "m2": "G | A | Bm A | D"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "Dm | Bb",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.7,
+    "bass": 0.9,
+    "kick": 1,
+    "shk": 0.5,
+    "harp": 0.4
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "dbl": 0.6,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "harp": 0.6
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "break",
+   "chords": "@b",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   },
+   "melody": "b",
+   "xform": {
+    "thin": 0.4
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "dbl": 0.6,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "harp": 0.6
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "sunrise",
+   "chords": "@m @m2",
+   "layers": {
+    "lead": 1,
+    "dbl": 0.8,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "harp": 0.8
+   },
+   "melody": "m m2",
+   "mode": "major"
+  },
+  {
+   "name": "B2",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "dbl": 0.8,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "harp": 0.8
+   },
+   "melody": "c a",
+   "xform": {
+    "orn": 0.3
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "Dm | A",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}

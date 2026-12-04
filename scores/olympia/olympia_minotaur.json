@@ -1,0 +1,195 @@
+{
+ "meta": {
+  "id": "olympia_minotaur",
+  "title": "The Minotaur",
+  "game": "Olympia",
+  "role": "Boss: the Minotaur of the Labyrinth",
+  "description": "A heavy 4/4 in G phrygian: a driving kick, low bowed strings, a pizzicato line and a flute that charges up the scale and slams down again."
+ },
+ "tempo": 132,
+ "meter": 4,
+ "key": "G",
+ "mode": "phrygian",
+ "seed": "olympia_minotaur",
+ "motif": "1 1 3 2",
+ "room": {
+  "rt60": 1.6,
+  "wet": 0.5
+ },
+ "master": {
+  "lufs": -15,
+  "tape": 0.08
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "flute",
+   "pan": 0.1,
+   "send": 0.3,
+   "gain": 0.9
+  },
+  "bow": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 43,
+   "n": 3,
+   "send": 0.3,
+   "gain": 0.75
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r r - r r - 5 r",
+   "sub": 2,
+   "send": 0.1,
+   "gain": 0.95
+  },
+  "kick": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "k - k - k - k k",
+   "send": 0.1,
+   "gain": 0.95
+  },
+  "shk": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "s s s - s s s -",
+   "send": 0.1,
+   "gain": 0.3
+  },
+  "pizz": {
+   "role": "arp",
+   "inst": "pizz",
+   "center": 55,
+   "n": 4,
+   "pattern": "0 1 2 1 3 2 1 2",
+   "sub": 2,
+   "send": 0.2,
+   "gain": 0.55
+  }
+ },
+ "phrases": {
+  "a": "1:.5 1:.5 3:1 2:1 1:1 | 1:.5 1:.5 5:1 4:1 3:1 | 6:1 5:.5 4:.5 3:1 2:1 | 1:2 5,:2",
+  "b": "5:1 6:1 5:1 3:1 | 4:2 3:1 2:1 | 3:1 4:1 5:2 | 7:2 5:2",
+  "c": "1':1 7:1 6:1 5:1 | 4:1 5:1 6:2 | 5:1 4:1 3:1 2:1 | 1:4"
+ },
+ "progs": {
+  "a": "Gm | Cm | Ab | F",
+  "b": "Eb | Ab | Gm | F",
+  "c": "Gm | Eb | Cm | D"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "Gm | Cm",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.7,
+    "bass": 0.9,
+    "kick": 1,
+    "shk": 0.5,
+    "pizz": 0.5
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.7
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "break",
+   "chords": "@b",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   },
+   "melody": "b",
+   "xform": {
+    "thin": 0.4
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.7
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "B2",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.8
+   },
+   "melody": "c a",
+   "xform": {
+    "orn": 0.3
+   }
+  },
+  {
+   "name": "peak",
+   "chords": "@c @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "bass": 1,
+    "kick": 1,
+    "shk": 0.8,
+    "pizz": 0.8
+   },
+   "melody": "c b",
+   "xform": {
+    "oct": 1,
+    "orn": 0.35
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "Gm | D",
+   "layers": {
+    "bow": 0.6,
+    "bass": 0.5,
+    "kick": 0.6
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}

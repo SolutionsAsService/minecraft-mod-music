@@ -1,0 +1,152 @@
+{
+ "meta": {
+  "id": "khemet_night_of_nut",
+  "title": "Night of Nut",
+  "game": "Khemet",
+  "role": "Overworld, night: the star-goddess over the sand",
+  "description": "A very slow 4/4 in D phrygian: an ocarina, a bowed drone and glass stars falling over a pedal bass. No drums; the room does the work."
+ },
+ "tempo": 56,
+ "meter": 4,
+ "key": "D",
+ "mode": "phrygian",
+ "seed": "khemet_night_of_nut",
+ "motif": "5 6 5 4",
+ "room": {
+  "rt60": 4.2,
+  "wet": 1.0
+ },
+ "master": {
+  "lufs": -22,
+  "tape": 0.3
+ },
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "ocarina",
+   "pan": 0.1,
+   "send": 0.7,
+   "gain": 0.9
+  },
+  "bow": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 46,
+   "n": 3,
+   "send": 0.6,
+   "gain": 0.7
+  },
+  "pad": {
+   "role": "pad",
+   "inst": "pad",
+   "center": 55,
+   "n": 4,
+   "send": 0.6,
+   "gain": 0.45
+  },
+  "glass": {
+   "role": "sparkle",
+   "inst": "glass",
+   "density": 0.5,
+   "center": 82,
+   "send": 0.85,
+   "gain": 0.45
+  },
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r - - -",
+   "send": 0.2,
+   "gain": 0.6
+  }
+ },
+ "phrases": {
+  "a": "5:3 r:1 | 6:2 5:2 | 4:2 3:1 r:1 | 1:4",
+  "b": "3:2 4:2 | 4:3 6:1 | 5:2 4:1 3:1 | 5:2 1:2",
+  "c": "1':4 | 7:2 5:2 | 6:3 r:1 | 1:4"
+ },
+ "progs": {
+  "a": "Dm | Eb | Dm | Csus2",
+  "b": "Gm | Eb | Dm | A",
+  "c": "Dm | Csus2 | Gm | Dm"
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "chords": "Dm | Eb",
+   "layers": {
+    "bow": 0.6,
+    "pad": 0.4,
+    "glass": 0.6
+   }
+  },
+  {
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 0.8,
+    "bow": 0.6,
+    "pad": 0.4,
+    "glass": 0.5,
+    "bass": 0.4
+   },
+   "melody": "a b"
+  },
+  {
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "bow": 0.7,
+    "pad": 0.5,
+    "glass": 0.7,
+    "bass": 0.5
+   },
+   "melody": "c a"
+  },
+  {
+   "name": "C",
+   "chords": "@b @c",
+   "layers": {
+    "lead": 1,
+    "bow": 0.8,
+    "pad": 0.5,
+    "glass": 0.8,
+    "bass": 0.5
+   },
+   "melody": "b c",
+   "xform": {
+    "orn": 0.25
+   }
+  },
+  {
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "bow": 0.7,
+    "pad": 0.5,
+    "glass": 0.7,
+    "bass": 0.5
+   },
+   "melody": "a b",
+   "xform": {
+    "oct": 1
+   }
+  },
+  {
+   "name": "coda",
+   "chords": "Dm | Dm",
+   "layers": {
+    "bow": 0.6,
+    "pad": 0.4,
+    "glass": 0.6
+   },
+   "rit": 2,
+   "dyn": [
+    0.8,
+    0.4
+   ]
+  }
+ ]
+}
