@@ -3,76 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>In a mod · Minecraft Music</title>
-<meta name="description" content="How to drop the Minecraft Music tracks into a Fabric mod: export, sounds.json, sound events.">
-<link rel="canonical" href="https://minecraft-music.shadw.app/mod">
+<title>The mod · Minecraft Mod Music</title>
+<meta name="description" content="Minecraft Mod Music: a Fabric mod with 18 tracks for the Khemet, Olympia and Asgard mods, played by cue. Download, install, controls, every cue.">
+<link rel="canonical" href="https://minecraft-mod-music.shadw.app/mod">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ece3cf">
+<meta name="theme-color" content="#0b0d10">
 <meta property="og:type" content="website">
-<meta property="og:title" content="In a mod · Minecraft Music">
-<meta property="og:description" content="How to drop the Minecraft Music tracks into a Fabric mod: export, sounds.json, sound events.">
-<meta property="og:url" content="https://minecraft-music.shadw.app/mod">
-<meta property="og:image" content="https://minecraft-music.shadw.app/og.png">
+<meta property="og:title" content="The mod · Minecraft Mod Music">
+<meta property="og:description" content="Minecraft Mod Music: a Fabric mod with 18 tracks for the Khemet, Olympia and Asgard mods, played by cue. Download, install, controls, every cue.">
+<meta property="og:url" content="https://minecraft-mod-music.shadw.app/mod">
+<meta property="og:image" content="https://minecraft-mod-music.shadw.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="m-all">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="index.html" aria-label="Minecraft Music, home"><img src="favicon.svg" width="28" height="28" alt=""><span>MINECRAFT<b>MUSIC</b></span></a>
-  <nav aria-label="Main"><a href="index.html" class="n-index">Wall</a><a href="khemet.html" class="n-khemet">Khemet</a><a href="olympia.html" class="n-olympia">Olympia</a><a href="asgard.html" class="n-asgard">Asgard</a><a href="mod.html" aria-current=page class="n-mod">In a mod</a><a href="scores.html" class="n-scores">Scores</a><a href="about.html" class="n-about">About</a></nav>
+  <a class="brand" href="index.html" aria-label="Minecraft Mod Music, home"><svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14181d"/><rect x="6" y="8" width="20" height="4" rx="2" fill="#e8c872"/><rect x="6" y="14" width="20" height="4" rx="2" fill="#4aa3df"/><rect x="6" y="20" width="20" height="4" rx="2" fill="#e0463c"/></svg><span>Minecraft <b>Mod Music</b></span></a>
+  <nav aria-label="Main"><a href="index.html">Listen</a><a href="khemet.html">Khemet</a><a href="olympia.html">Olympia</a><a href="asgard.html">Asgard</a><a href="mod.html" aria-current=page>The mod</a><a href="scores.html">Scores</a><a href="about.html">About</a></nav>
 </header>
 <main id="main">
-<section class="gamehead"><div class="gh-text"><p class="kicker">Fabric 1.21.4</p><h1>In a mod</h1><p class="lede">The tracks are plain OGG Vorbis files. A mod needs them under its own namespace, a <code>sounds.json</code> that names them, and a sound event the code can play.</p></div></section>
-<section class="prose">
-<h2>1. Export</h2>
-<pre><code>pip install numpy pillow soundfile
-PYTHONPATH=tools python3 tools/build.py
-python3 tools/export_pack.py            # writes export/&lt;modid&gt;/assets/&lt;modid&gt;/...</code></pre>
-<p>One folder per mod: <code>export/khemet</code>, <code>export/olympia</code>, <code>export/asgard</code>. Copy the <code>assets</code> folder into the mod's <code>src/main/resources</code>. The OGG files go to <code>assets/&lt;modid&gt;/sounds/music/</code> and every one is declared with <code>"stream": true</code>, which is how Minecraft wants long music.</p>
-<h2>2. The sounds.json it writes (Khemet, two of its six)</h2>
-<pre><code>{
-  &quot;music.khemet_nile_dawn&quot;: {
-    &quot;category&quot;: &quot;music&quot;,
-    &quot;sounds&quot;: [
-      {
-        &quot;name&quot;: &quot;khemet:music/khemet_nile_dawn&quot;,
-        &quot;stream&quot;: true
-      }
-    ]
-  },
-  &quot;music.khemet_night_of_nut&quot;: {
-    &quot;category&quot;: &quot;music&quot;,
-    &quot;sounds&quot;: [
-      {
-        &quot;name&quot;: &quot;khemet:music/khemet_night_of_nut&quot;,
-        &quot;stream&quot;: true
-      }
-    ]
-  }
-}</code></pre>
-<h2>3. Register the events and start a track (a sketch)</h2>
-<p>This is the shape of it with the official Mojang mappings the three mods use. It has <strong>not been compiled</strong> against 1.21.4 here; treat it as a starting point and let the compiler correct the names.</p>
-<pre><code>// register once, in the mod initializer
-public static final SoundEvent FORGOTTEN_PHARAOH = register("music.khemet_forgotten_pharaoh");
-static SoundEvent register(String path) {
-    ResourceLocation id = ResourceLocation.fromNamespaceAndPath("khemet", path);
-    return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
-}
-
-// on the client, when the boss bar appears
-Minecraft.getInstance().getMusicManager().startPlaying(
-    new Music(Holder.direct(FORGOTTEN_PHARAOH), 0, 0, true));</code></pre>
-<p>The Minotaur, Fenrir and both pharaohs have a boss bar, which is the natural trigger. Day, night, shrine and underground tracks need a small client tick that looks at time, biome and nearby structure or altar blocks; the intended trigger for each track is on its page.</p>
-<h2>What is checked, and what is not</h2>
-<ul><li><strong>Checked</strong> (<code>tools/check_site.py</code>): every exported file exists, is an Ogg, and is named in <code>sounds.json</code>; every <code>sounds.json</code> name resolves to a file.</li>
-<li><strong>Not checked</strong>: that Minecraft loads these files and plays them, that the Java above compiles, and that the loop sounds right as one-shot background music.</li></ul>
-</section>
+<section class="hero hero-mod" aria-labelledby="h1"><p class="eyebrow">Fabric mod · client side · version 1.0.0</p><h1 id="h1">Minecraft Mod Music</h1>
+<p class="lede">All 18 tracks in one jar, played by cue. It gives the soundtrack to installs of Khemet, Olympia and Asgard, and stands aside for any of them that already carries it.</p>
+<p class="actions"><a class="btn btn-primary" href="downloads/minecraft-mod-music-1.0.0.jar" download>Download minecraft-mod-music-1.0.0.jar · 22.5 MB</a> <a class="btn" href="https://github.com/SolutionsAsService/minecraft-mod-music/tree/main/mod">Source</a></p><p class="small">SHA-256 <code>761cd439aa83e8b3a011db50091205ac6a30f9a3671f9fb367293f87b401d88e</code></p></section>
+<section class="two"><article><h2>Install</h2><ol class="steps"><li>Fabric Loader 0.16 or newer, Fabric API, Minecraft 1.21.4, Java 21.</li><li>Put <code>minecraft-mod-music-1.0.0.jar</code> in <code>mods/</code> next to the mods you play: Khemet, Olympia, Asgard.</li><li>Play. Volume follows Minecraft's <em>Music</em> slider; vanilla music waits while a track plays.</li></ol>
+<p class="small">Client side only: nothing to install on a server, and nothing changes in the world.</p></article>
+<article><h2>Controls</h2><p>One command per mod, in chat:</p><pre><code>/modmusic            what is playing
+/modmusic skip       fade out, pick the next
+/modmusic off | on   silence the mod</code></pre><p class="small">Each mod that carries its own music has the same command under its own name: <code>/khemetmusic</code>, <code>/olympiamusic</code>, <code>/asgardmusic</code>.</p></article></section>
+<section class="three"><article><h2>How it decides</h2><p>Once a second a client tick looks at the player: a boss within 48 to 64 blocks, an altar within 8, the height, whether the sky is open, the time of day, and the mod's own biome tags. The strongest cue wins: boss, shrine, high ground, underground, then day or night.</p></article>
+<article><h2>How it moves</h2><p>A new track fades in over two seconds and out over three. A boss takes over at once and loops until it is gone. Anything else waits six seconds to be sure you have really moved on, and tracks are spaced by a pause of 25 to 75 seconds, like vanilla.</p></article>
+<article><h2>It is data</h2><p>What plays where is a small JSON file per mod (<code>music_cues.json</code>): biome tags, boss ids, altar block suffixes, track lists. Change it in a resource pack and the music changes.</p></article></section>
+<section class="builtin"><h2>Already inside the three mods</h2><p>Each mod also carries its own six tracks and the same engine, so it plays without this jar. A mod with its own music marks itself in <code>fabric.mod.json</code> and this mod skips it.</p>
+<ul class="bi"><li class="bi-khemet"><a href="https://github.com/SolutionsAsService/minecraft-khemet"><b>Khemet</b><span>minecraft-khemet · 6 tracks</span></a></li><li class="bi-olympia"><a href="https://github.com/SolutionsAsService/minecraft-olympia"><b>Olympia</b><span>minecraft-olympia · 6 tracks</span></a></li><li class="bi-asgard"><a href="https://github.com/SolutionsAsService/minecraft-asgard"><b>Asgard</b><span>minecraft-asgard · 6 tracks</span></a></li></ul></section>
+<section class="prose wide"><h2>Every cue</h2><div class="tablewrap"><table><thead><tr><th>Track</th><th>Mod</th><th>Cue</th><th>Plays when</th></tr></thead><tbody><tr><th scope='row'>Dawn on the Nile</th><td>Khemet</td><td>Day</td><td>Desert and river, by day</td></tr><tr><th scope='row'>Night of Nut</th><td>Khemet</td><td>Night</td><td>Desert, at night</td></tr><tr><th scope='row'>Offering at the Altar</th><td>Khemet</td><td>Shrine</td><td>Near a god&#x27;s shrine or offering altar</td></tr><tr><th scope='row'>Descent into the Duat</th><td>Khemet</td><td>Underground</td><td>Inside pyramids and tombs, below the sand</td></tr><tr><th scope='row'>The Forgotten Pharaoh</th><td>Khemet</td><td>Boss</td><td>While the Forgotten Pharaoh&#x27;s boss bar is up</td></tr><tr><th scope='row'>The Sun Pharaoh</th><td>Khemet</td><td>Boss</td><td>While the Sun Pharaoh&#x27;s boss bar is up</td></tr><tr><th scope='row'>Morning on the Agora</th><td>Olympia</td><td>Day</td><td>Olive groves and Greek ruins, by day</td></tr><tr><th scope='row'>Olive Groves at Dusk</th><td>Olympia</td><td>Night</td><td>Evening and night among the olive groves</td></tr><tr><th scope='row'>Temple of Zeus</th><td>Olympia</td><td>Shrine</td><td>In or near a temple of an Olympian</td></tr><tr><th scope='row'>The Labyrinth</th><td>Olympia</td><td>Underground</td><td>Inside the Labyrinth</td></tr><tr><th scope='row'>The Minotaur</th><td>Olympia</td><td>Boss</td><td>While the Minotaur&#x27;s boss bar is up</td></tr><tr><th scope='row'>Champion of Olympus</th><td>Olympia</td><td>High favor</td><td>When a god has named you Champion of Olympus (favor stage 5)</td></tr><tr><th scope='row'>Fjord at First Light</th><td>Asgard</td><td>Day</td><td>Cold hills and shores, by day</td></tr><tr><th scope='row'>Huginn and Muninn</th><td>Asgard</td><td>Night</td><td>Night, with ravens near</td></tr><tr><th scope='row'>The World Tree</th><td>Asgard</td><td>Shrine</td><td>At Yggdrasil, the rune circle and the god shrines</td></tr><tr><th scope='row'>Barrow of the Draugr</th><td>Asgard</td><td>Underground</td><td>In barrows and below ground</td></tr><tr><th scope='row'>Gleipnir Breaks</th><td>Asgard</td><td>Boss</td><td>While Fenrir&#x27;s boss bar is up</td></tr><tr><th scope='row'>Hall of the Frost Giant</th><td>Asgard</td><td>Boss</td><td>When a Jotunn or the Draugr Lord is near (neither has a boss bar yet)</td></tr></tbody></table></div>
+<h2>What is checked, and what is not</h2><ul><li><b>Checked.</b> The mod and the three wired mods compile against 1.21.4 with the Mojang mappings; the jar holds 18 Ogg files and every sound event in its <code>sounds.json</code> resolves to one; the three mods pass their own validation and lint.</li>
+<li><b>Not checked.</b> Nobody has run a Minecraft client with this yet. The cue distances and heights are first guesses, the fades are untested by ear, and how the tracks sound under play is unknown.</li></ul></section>
 </main>
 <footer class="foot">
-  <p>Scores by SolutionsAsService, rendered by <code>gdmusic</code> (deterministic: the same score is always the same audio). Not affiliated with Mojang or Microsoft. Minecraft is a trademark of its owner.</p>
-  <p class="small">Every figure on this site is computed from the scores and the rendered audio. How a track <em>sounds</em>, and how it plays in the game, is unverified until a person has heard it there.</p>
+  <div><p>Scores by SolutionsAsService, rendered by <code>gdmusic</code>: the same score is always the same audio. Not affiliated with Mojang or Microsoft; Minecraft is a trademark of its owner.</p>
+  <p class="small">Every figure here is computed from the scores and the rendered audio. How a track sounds, and how it plays in the game, is unverified until a person has heard it there.</p></div>
+  <p class="foot-links"><a href="https://github.com/SolutionsAsService/minecraft-mod-music">Source on GitHub</a> · <a href="mod.html">The mod</a> · <a href="about.html">About</a></p>
 </footer>
+<div id="bar" class="bar" hidden role="region" aria-label="Player">
+  <button id="bar-play" class="bar-play" type="button" aria-label="Play or pause" aria-pressed="false"><span class="ico" aria-hidden="true"></span></button>
+  <div class="bar-who"><b id="bar-title">Nothing playing</b><span id="bar-sub"></span></div>
+  <span id="bar-cur" class="time">0:00</span>
+  <div id="bar-seek" class="bar-seek" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i class="head"></i></div>
+  <span id="bar-dur" class="time">0:00</span>
+  <button id="bar-mode" class="bar-btn" type="button" aria-pressed="true" title="Loop this track, or play on down the list">Loop</button>
+  <label class="bar-vol"><span class="sr">Volume</span><input id="bar-vol" type="range" min="0" max="1" step="0.05" value="1"></label>
+</div>
 <script src="player.js" defer></script>
 </body>
 </html>

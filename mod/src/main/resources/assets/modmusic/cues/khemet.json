@@ -1,0 +1,35 @@
+{
+  "namespace": "khemet",
+  "home_biome_tags": [
+    "khemet:has_structure/ra_shrine",
+    "khemet:has_structure/desert_ruin",
+    "khemet:has_structure/obelisk_field"
+  ],
+  "bosses": [
+    {
+      "entity": "khemet:forgotten_pharaoh",
+      "track": "khemet_forgotten_pharaoh",
+      "range": 64
+    },
+    {
+      "entity": "khemet:sun_pharaoh",
+      "track": "khemet_sun_pharaoh",
+      "range": 64
+    }
+  ],
+  "shrine_block_suffixes": [
+    "_altar"
+  ],
+  "day": [
+    "khemet_nile_dawn"
+  ],
+  "night": [
+    "khemet_night_of_nut"
+  ],
+  "shrine": [
+    "khemet_offering"
+  ],
+  "underground": [
+    "khemet_duat"
+  ]
+}

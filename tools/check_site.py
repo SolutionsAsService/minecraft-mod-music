@@ -14,7 +14,7 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-DOMAIN = "https://minecraft-music.shadw.app/"
+DOMAIN = "https://minecraft-mod-music.shadw.app/"
 fails = []
 
 
@@ -81,6 +81,30 @@ with tempfile.TemporaryDirectory() as td:
             check((base / "sounds" / "music" / f"{f}.ogg").read_bytes()[:4] == b"OggS", f"{modid}/{f}: exported file is not Ogg")
 
 BOSS_BAR = {"khemet_forgotten_pharaoh": "ForgottenPharaoh", "khemet_sun_pharaoh": "SunPharaoh", "olympia_minotaur": "Minotaur", "asgard_gleipnir_breaks": "Fenrir"}
+# the downloadable mod: the jar holds every track, its sounds.json resolves, and it is the build of this repo's mod/
+import zipfile  # noqa: E402
+jars = sorted((SITE / "downloads").glob("*.jar"))
+check(len(jars) == 1, f"expected one jar in site/downloads, found {len(jars)}")
+for j in jars:
+    z = zipfile.ZipFile(j)
+    names = set(z.namelist())
+    meta = json.loads(z.read("fabric.mod.json"))
+    check(meta["id"] == "modmusic" and meta["environment"] == "client", "jar: fabric.mod.json id/environment")
+    sj = json.loads(z.read("assets/modmusic/sounds.json"))
+    check(set(sj) == {"music." + t["id"] for t in tracks}, "jar: sounds.json does not list the 18 tracks")
+    for ev, spec in sj.items():
+        check(f"assets/modmusic/sounds/{spec['sounds'][0]['name'].split(':', 1)[1]}.ogg" in names, f"jar: {ev} names a missing file")
+    for t in tracks:
+        check(z.read(f"assets/modmusic/sounds/music/{t['id']}.ogg") == (SITE / "audio" / f"{t['id']}.ogg").read_bytes(), f"jar: {t['id']}.ogg differs from site/audio")
+    for ns in ("khemet", "olympia", "asgard"):
+        check(f"assets/modmusic/cues/{ns}.json" in names, f"jar: cues/{ns}.json missing")
+    check(any(n.startswith("dev/shadw/modmusic/ModMusic") for n in names), "jar: engine classes missing")
+# the cue files every wired mod carries must name only tracks that exist
+for ns in ("khemet", "olympia", "asgard"):
+    cj = json.loads(z.read(f"assets/modmusic/cues/{ns}.json"))
+    ids = {t["id"] for t in tracks}
+    used = set(cj.get("day", []) + cj.get("night", []) + cj.get("shrine", []) + cj.get("underground", []) + cj.get("high", []) + [b["track"] for b in cj.get("bosses", [])])
+    check(used <= ids and used, f"cues/{ns}.json names unknown tracks {used - ids}")
 # the mods beside this repo: boss tracks must name bosses that have a boss bar
 for game, repo in (("khemet", "minecraft-khemet"), ("olympia", "minecraft-olympia"), ("asgard", "minecraft-asgard")):
     src = ROOT.parent / repo / "src" / "main" / "java"
@@ -103,7 +127,7 @@ for p in pages:
     check("Terraria" not in h.replace("Terraria Music library", ""), f"{p.name}: mentions Terraria")
     for ref in re.findall(r'(?:href|src)="([^"#]+)', h):
         if ref.startswith(("http://", "https://", "mailto:")):
-            check(ref.startswith(DOMAIN), f"{p.name}: external reference {ref}")
+            check(ref.startswith((DOMAIN, "https://github.com/SolutionsAsService/")), f"{p.name}: external reference {ref}")
             continue
         check((SITE / ref).exists(), f"{p.name}: broken link {ref}")
 css = (SITE / "style.css").read_text(encoding="utf-8")

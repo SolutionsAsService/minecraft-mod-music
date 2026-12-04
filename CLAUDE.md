@@ -9,6 +9,7 @@ All work is credited only to **SolutionsAsService**: author and committer `Solut
 - Every phrase bar must add up to the score's `meter`; a section's `chords` bars and its `melody` bars should match.
 - `tools/gdmusic/` is vendored from `gdada/tools/music/gdmusic`; do not hand-edit it.
 - Before committing: `PYTHONPATH=tools python3 tools/build.py` then `PYTHONPATH=tools python3 tools/check_site.py`.
+- `mod-src/ModMusic.java` is the one engine source; `tools/wire_mods.py` copies it into the three mods and `mod/`, so edit it there, rewire, recompile all four (Gradle with a Central mirror if Maven Central returns 429), rebuild the jar into `site/downloads/`, then `tools/build.py` and `check_site.py`.
 - `tools/export_pack.py` writes each mod's drop-in `assets/` folder into `export/` (git-ignored).
-- Sibling of `terraria-music` (same renderer, same site skeleton). Deploy-ready, never deployed by the agent: root and `site/` `vercel.json` (with `fluid`), root redirect, relative links, favicon with a dark variant. Domain `https://minecraft-music.shadw.app/`.
+- Sibling of `terraria-music` (same renderer, same site skeleton). Deploy-ready, never deployed by the agent: root and `site/` `vercel.json` (with `fluid`), root redirect, relative links, favicon with a dark variant. Live at `https://minecraft-mod-music.shadw.app/` (the repository name).
 - Say what is verified: numbers are measured on audio; how it sounds, or plays in the game, is unverified until a person has heard it.

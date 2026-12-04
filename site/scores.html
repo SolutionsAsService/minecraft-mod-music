@@ -3,38 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scores · Minecraft Music</title>
-<meta name="description" content="How a Minecraft Music score is written: key, mode, layers, phrases, sections.">
-<link rel="canonical" href="https://minecraft-music.shadw.app/scores">
+<title>Scores · Minecraft Mod Music</title>
+<meta name="description" content="How a Minecraft Mod Music score is written: key, mode, layers, phrases, sections.">
+<link rel="canonical" href="https://minecraft-mod-music.shadw.app/scores">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ece3cf">
+<meta name="theme-color" content="#0b0d10">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Scores · Minecraft Music">
-<meta property="og:description" content="How a Minecraft Music score is written: key, mode, layers, phrases, sections.">
-<meta property="og:url" content="https://minecraft-music.shadw.app/scores">
-<meta property="og:image" content="https://minecraft-music.shadw.app/og.png">
+<meta property="og:title" content="Scores · Minecraft Mod Music">
+<meta property="og:description" content="How a Minecraft Mod Music score is written: key, mode, layers, phrases, sections.">
+<meta property="og:url" content="https://minecraft-mod-music.shadw.app/scores">
+<meta property="og:image" content="https://minecraft-mod-music.shadw.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="m-all">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="index.html" aria-label="Minecraft Music, home"><img src="favicon.svg" width="28" height="28" alt=""><span>MINECRAFT<b>MUSIC</b></span></a>
-  <nav aria-label="Main"><a href="index.html" class="n-index">Wall</a><a href="khemet.html" class="n-khemet">Khemet</a><a href="olympia.html" class="n-olympia">Olympia</a><a href="asgard.html" class="n-asgard">Asgard</a><a href="mod.html" class="n-mod">In a mod</a><a href="scores.html" aria-current=page class="n-scores">Scores</a><a href="about.html" class="n-about">About</a></nav>
+  <a class="brand" href="index.html" aria-label="Minecraft Mod Music, home"><svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14181d"/><rect x="6" y="8" width="20" height="4" rx="2" fill="#e8c872"/><rect x="6" y="14" width="20" height="4" rx="2" fill="#4aa3df"/><rect x="6" y="20" width="20" height="4" rx="2" fill="#e0463c"/></svg><span>Minecraft <b>Mod Music</b></span></a>
+  <nav aria-label="Main"><a href="index.html">Listen</a><a href="khemet.html">Khemet</a><a href="olympia.html">Olympia</a><a href="asgard.html">Asgard</a><a href="mod.html">The mod</a><a href="scores.html" aria-current=page>Scores</a><a href="about.html">About</a></nav>
 </header>
 <main id="main">
-<section class="gamehead"><div class="gh-text"><p class="kicker">The format</p><h1>Scores</h1><p class="lede">A score is one JSON file. The same score always renders the same audio, so the file is the music.</p></div></section>
+<section class="trackhead"><p class="eyebrow">The format</p><h1>Scores</h1><p class="lede">A score is one JSON file. The same score always renders the same audio, so the file is the music.</p></section>
 <section class="prose">
 <h2>What is in one</h2>
-<ul><li><code>tempo</code>, <code>meter</code> (beats per bar: 3, 4, 5 or 6 here), <code>key</code>, <code>mode</code> (major, dorian, phrygian, lydian, mixolydian, aeolian, harmonic_minor ...), a <code>seed</code> for the small human wobbles.</li>
-<li><code>layers</code>: each is a role (<code>lead</code>, <code>double</code>, <code>pad</code>, <code>bass</code>, <code>arp</code>, <code>comp</code>, <code>perc</code>, <code>sparkle</code>) and an instrument (<code>bowed</code>, <code>wflute</code>, <code>harp</code>, <code>kalimba</code>, <code>glass</code> ...).</li>
-<li><code>phrases</code>: a melody in scale degrees, <code>5,:1 1:1.5</code> meaning degree 5 an octave down for one beat, then degree 1 for a beat and a half. Every bar must add up to the meter.</li>
-<li><code>progs</code> and <code>sections</code>: chords per bar and which layers play how loudly in each part. A section can change <code>mode</code> (The Sun Pharaoh turns from D harmonic minor to D major). The last section is a quiet chord pair that leads back into the first, so the loop closes.</li></ul>
-<h2>Render</h2>
-<pre><code>pip install numpy pillow soundfile
+<ul><li><code>tempo</code>, <code>meter</code> (beats per bar: 3, 4, 5 or 6 here), <code>key</code>, <code>mode</code> (major, dorian, phrygian, lydian, mixolydian, aeolian, harmonic_minor …), and a <code>seed</code> for the small human wobbles.</li>
+<li><code>layers</code>: a role (<code>lead</code>, <code>double</code>, <code>pad</code>, <code>bass</code>, <code>arp</code>, <code>comp</code>, <code>perc</code>, <code>sparkle</code>) and an instrument (<code>bowed</code>, <code>wflute</code>, <code>harp</code>, <code>kalimba</code>, <code>glass</code> …).</li>
+<li><code>phrases</code>: a melody in scale degrees, <code>5,:1 1:1.5</code> meaning degree 5 an octave down for one beat, then degree 1 for a beat and a half. Every bar adds up to the meter.</li>
+<li><code>progs</code> and <code>sections</code>: chords per bar and which layers play how loudly in each part. A section can change <code>mode</code>: The Sun Pharaoh turns from D harmonic minor to D major. The last section is a quiet chord pair that leads back into the first, so the loop closes.</li></ul>
+<h2>Render</h2><pre><code>pip install numpy pillow soundfile
 PYTHONPATH=tools python3 tools/build.py</code></pre>
-<h2>A whole score: The Labyrinth</h2>
-<p>In 5/4, so every phrase has five beats a bar.</p>
+<h2>A whole score: The Labyrinth</h2><p>In 5/4, so every phrase has five beats a bar.</p>
 <pre><code>{
  &quot;meta&quot;: {
   &quot;id&quot;: &quot;olympia_labyrinth&quot;,
@@ -207,14 +205,22 @@ PYTHONPATH=tools python3 tools/build.py</code></pre>
    ]
   }
  ]
-}</code></pre>
-<p class="small">The renderer is <code>gdmusic</code>, vendored in <code>tools/gdmusic</code> from the gdada repository.</p>
-</section>
+}</code></pre><p class="small">The renderer is <code>gdmusic</code>, vendored in <code>tools/gdmusic</code> from the gdada repository.</p></section>
 </main>
 <footer class="foot">
-  <p>Scores by SolutionsAsService, rendered by <code>gdmusic</code> (deterministic: the same score is always the same audio). Not affiliated with Mojang or Microsoft. Minecraft is a trademark of its owner.</p>
-  <p class="small">Every figure on this site is computed from the scores and the rendered audio. How a track <em>sounds</em>, and how it plays in the game, is unverified until a person has heard it there.</p>
+  <div><p>Scores by SolutionsAsService, rendered by <code>gdmusic</code>: the same score is always the same audio. Not affiliated with Mojang or Microsoft; Minecraft is a trademark of its owner.</p>
+  <p class="small">Every figure here is computed from the scores and the rendered audio. How a track sounds, and how it plays in the game, is unverified until a person has heard it there.</p></div>
+  <p class="foot-links"><a href="https://github.com/SolutionsAsService/minecraft-mod-music">Source on GitHub</a> · <a href="mod.html">The mod</a> · <a href="about.html">About</a></p>
 </footer>
+<div id="bar" class="bar" hidden role="region" aria-label="Player">
+  <button id="bar-play" class="bar-play" type="button" aria-label="Play or pause" aria-pressed="false"><span class="ico" aria-hidden="true"></span></button>
+  <div class="bar-who"><b id="bar-title">Nothing playing</b><span id="bar-sub"></span></div>
+  <span id="bar-cur" class="time">0:00</span>
+  <div id="bar-seek" class="bar-seek" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i class="head"></i></div>
+  <span id="bar-dur" class="time">0:00</span>
+  <button id="bar-mode" class="bar-btn" type="button" aria-pressed="true" title="Loop this track, or play on down the list">Loop</button>
+  <label class="bar-vol"><span class="sr">Volume</span><input id="bar-vol" type="range" min="0" max="1" step="0.05" value="1"></label>
+</div>
 <script src="player.js" defer></script>
 </body>
 </html>

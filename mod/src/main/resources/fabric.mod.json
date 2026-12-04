@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "modmusic",
+  "version": "${version}",
+  "name": "Minecraft Mod Music",
+  "description": "A soundtrack for the Khemet, Olympia and Asgard mods: 18 tracks, played by cue (day, night, shrine, underground, boss). For installs of those mods that do not carry their own music.",
+  "authors": [
+    "SolutionsAsService"
+  ],
+  "license": "All rights reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.shadw.modmusic.ModMusicClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "khemet": "*",
+    "olympia": "*",
+    "asgard": "*"
+  }
+}

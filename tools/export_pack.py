@@ -18,7 +18,7 @@ MODS = ("khemet", "olympia", "asgard")
 
 
 def sounds_for(modid: str, ids) -> dict:
-    return {f"music.{i}": {"category": "music", "sounds": [{"name": f"{modid}:music/{i}", "stream": True}]} for i in ids}
+    return {f"music.{i}": {"sounds": [{"name": f"{modid}:music/{i}", "stream": True}]} for i in ids}
 
 
 def export(out: Path) -> dict:

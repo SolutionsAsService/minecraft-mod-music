@@ -1,4 +1,4 @@
-# DESIGN-LOG: Minecraft Music front-end and library
+# DESIGN-LOG: Minecraft Mod Music
 
 Run: DADA, Full scope for the site (new repository), Adaptive mode (the work serves players and modders). Bounded by the owner's "never stall" rule: one build-and-look round after the first full build, open items logged.
 **Honest status:** the panel was one author writing the seats in turn, not independent agents, and no ledger import was run, so S2 and S3 are **not met**; this is an incomplete run in the DADA sense. The measurements below are real, and the music has not been listened to.
@@ -28,3 +28,9 @@ Run: DADA, Full scope for the site (new repository), Adaptive mode (the work ser
 
 ## Open items
 Wire the tracks into the three mods (client music tick: time, biome, structure, boss bar); a dark page theme; MP3 fallback for old Safari (needs ffmpeg); more cues (rain, nether, sailing, Atlantis); a listening pass by a person.
+
+## Round 2 (owner feedback: "a C plus", the slanted title looks weird, bad colors)
+- **Diagnosis, accepted:** the cut-paper skin copied from Terraria did not suit three very different worlds: rotated title and tapes read as a rendering bug, the cream and primary-colour stocks were muddy, and the Impact face was absent on most machines.
+- **Changes:** dark listening-room theme, one neutral base and one accent pair per mode; sentence-case serif headlines, nothing rotated; a generated banner scene per mode (pyramids and sun, temple at dusk, aurora and the world tree); tracks as rows with a spectrogram drawn from the shipped OGG in the mode's colours; a fixed player bar (seek, time, loop or play-on, volume); a Mod page with the download, SHA-256, controls, every cue and an honest checked and not-checked list.
+- **Also found while reviewing:** the chat command was registered only for the first cue set (the standalone mod would have exposed `/khemetmusic`, not `/modmusic`); fixed in the engine, all four projects recompiled.
+- **Not done:** independent critics, a human grade, a listening test, a light theme, any run of a Minecraft client.
