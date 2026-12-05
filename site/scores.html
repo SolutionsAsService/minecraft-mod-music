@@ -1,226 +1,187 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scores · Minecraft Mod Music</title>
-<meta name="description" content="How a Minecraft Mod Music score is written: key, mode, layers, phrases, sections.">
-<link rel="canonical" href="https://minecraft-mod-music.shadw.app/scores">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b0d10">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Scores · Minecraft Mod Music">
-<meta property="og:description" content="How a Minecraft Mod Music score is written: key, mode, layers, phrases, sections.">
-<meta property="og:url" content="https://minecraft-mod-music.shadw.app/scores">
-<meta property="og:image" content="https://minecraft-mod-music.shadw.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
-</head>
-<body class="m-all">
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <a class="brand" href="index.html" aria-label="Minecraft Mod Music, home"><svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14181d"/><rect x="6" y="8" width="20" height="4" rx="2" fill="#e8c872"/><rect x="6" y="14" width="20" height="4" rx="2" fill="#4aa3df"/><rect x="6" y="20" width="20" height="4" rx="2" fill="#e0463c"/></svg><span>Minecraft <b>Mod Music</b></span></a>
-  <nav aria-label="Main"><a href="index.html">Listen</a><a href="khemet.html">Khemet</a><a href="olympia.html">Olympia</a><a href="asgard.html">Asgard</a><a href="mod.html">The mod</a><a href="scores.html" aria-current=page>Scores</a><a href="about.html">About</a></nav>
-</header>
-<main id="main">
-<section class="trackhead"><p class="eyebrow">The format</p><h1>Scores</h1><p class="lede">A score is one JSON file. The same score always renders the same audio, so the file is the music.</p></section>
-<section class="prose">
-<h2>What is in one</h2>
-<ul><li><code>tempo</code>, <code>meter</code> (beats per bar: 3, 4, 5 or 6 here), <code>key</code>, <code>mode</code> (major, dorian, phrygian, lydian, mixolydian, aeolian, harmonic_minor …), and a <code>seed</code> for the small human wobbles.</li>
-<li><code>layers</code>: a role (<code>lead</code>, <code>double</code>, <code>pad</code>, <code>bass</code>, <code>arp</code>, <code>comp</code>, <code>perc</code>, <code>sparkle</code>) and an instrument (<code>bowed</code>, <code>wflute</code>, <code>harp</code>, <code>kalimba</code>, <code>glass</code> …).</li>
-<li><code>phrases</code>: a melody in scale degrees, <code>5,:1 1:1.5</code> meaning degree 5 an octave down for one beat, then degree 1 for a beat and a half. Every bar adds up to the meter.</li>
-<li><code>progs</code> and <code>sections</code>: chords per bar and which layers play how loudly in each part. A section can change <code>mode</code>: The Sun Pharaoh turns from D harmonic minor to D major. The last section is a quiet chord pair that leads back into the first, so the loop closes.</li></ul>
-<h2>Render</h2><pre><code>pip install numpy pillow soundfile
-PYTHONPATH=tools python3 tools/build.py</code></pre>
-<h2>A whole score: The Labyrinth</h2><p>In 5/4, so every phrase has five beats a bar.</p>
-<pre><code>{
- &quot;meta&quot;: {
-  &quot;id&quot;: &quot;olympia_labyrinth&quot;,
-  &quot;title&quot;: &quot;The Labyrinth&quot;,
-  &quot;game&quot;: &quot;Olympia&quot;,
-  &quot;role&quot;: &quot;The Labyrinth and the dark halls&quot;,
-  &quot;description&quot;: &quot;A lopsided 5-beat in E phrygian: a bowed line that cannot settle, a drone, a slow footstep and a few clicks. Every bar is one beat too long to count along.&quot;
+  <script type="module" crossorigin="" src="/assets/app-Ba5TZmf7.js"></script>
+  <link rel="stylesheet" crossorigin="" href="/assets/style-BRWLI1zW.css">
+<title>Scores · Minecraft Mod Music</title><meta name="description" content="How a Minecraft Mod Music score is written: key, mode, layers, phrases, sections."><meta property="og:type" content="website"><meta property="og:title" content="Scores · Minecraft Mod Music"><meta property="og:description" content="How a Minecraft Mod Music score is written: key, mode, layers, phrases, sections."><meta property="og:url" content="https://minecraft-mod-music.shadw.app/scores"><meta property="og:image" content="https://minecraft-mod-music.shadw.app/og.png"><link rel="canonical" href="https://minecraft-mod-music.shadw.app/scores"></head>
+<body>
+<div id="app" data-server-rendered="true"><div class="shell m-all"><a class="skip" href="#main">Skip to content</a><header class="top"><a href="/" class="brand"><svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14181d"></rect><rect x="6" y="8" width="20" height="4" rx="2" fill="#e8c872"></rect><rect x="6" y="14" width="20" height="4" rx="2" fill="#4aa3df"></rect><rect x="6" y="20" width="20" height="4" rx="2" fill="#e0463c"></rect></svg>Minecraft <b>Mod Music</b></a><nav aria-label="Main"><!--[--><a href="/" class="">Listen</a><a href="/khemet" class="">Khemet</a><a href="/olympia" class="">Olympia</a><a href="/asgard" class="">Asgard</a><a href="/mod" class="">The mod</a><a aria-current="page" href="/scores" class="router-link-active router-link-exact-active">Scores</a><a href="/about" class="">About</a><!--]--></nav></header><main id="main"><!--[--><section class="trackhead"><p class="eyebrow">The format</p><h1>Scores</h1><p class="lede">A score is one JSON file. The same score always renders the same audio, so the file is the music.</p></section><section class="prose"><h2>What is in one</h2><ul><li><code>tempo</code>, <code>meter</code> (beats per bar: 3, 4, 5 or 6 here), <code>key</code>, <code>mode</code> (major, dorian, phrygian, lydian, mixolydian, aeolian, harmonic_minor …), and a <code>seed</code> for the small human wobbles.</li><li><code>layers</code>: a role (<code>lead</code>, <code>double</code>, <code>pad</code>, <code>bass</code>, <code>arp</code>, <code>comp</code>, <code>perc</code>, <code>sparkle</code>) and an instrument (<code>bowed</code>, <code>wflute</code>, <code>harp</code>, <code>kalimba</code>, <code>glass</code> …).</li><li><code>phrases</code>: a melody in scale degrees, <code>5,:1 1:1.5</code> meaning degree 5 an octave down for one beat, then degree 1 for a beat and a half. Every bar adds up to the meter.</li><li><code>progs</code> and <code>sections</code>: chords per bar and which layers play how loudly in each part. A section can change <code>mode</code>: The Sun Pharaoh turns from D harmonic minor to D major. The last section is a quiet chord pair that leads back into the first, so the loop closes.</li></ul><h2>Render</h2><pre><code>pip install numpy pillow soundfile
+PYTHONPATH=tools python3 tools/build.py</code></pre><h2>A whole score: The Labyrinth</h2><p>In 5/4, so every phrase has five beats a bar.</p><pre><code>{
+ "meta": {
+  "id": "olympia_labyrinth",
+  "title": "The Labyrinth",
+  "game": "Olympia",
+  "role": "The Labyrinth and the dark halls",
+  "description": "A lopsided 5-beat in E phrygian: a bowed line that cannot settle, a drone, a slow footstep and a few clicks. Every bar is one beat too long to count along."
  },
- &quot;tempo&quot;: 100,
- &quot;meter&quot;: 5,
- &quot;key&quot;: &quot;E&quot;,
- &quot;mode&quot;: &quot;phrygian&quot;,
- &quot;seed&quot;: &quot;olympia_labyrinth&quot;,
- &quot;motif&quot;: &quot;1 2 1 7,&quot;,
- &quot;room&quot;: {
-  &quot;rt60&quot;: 3.6,
-  &quot;wet&quot;: 0.9
+ "tempo": 100,
+ "meter": 5,
+ "key": "E",
+ "mode": "phrygian",
+ "seed": "olympia_labyrinth",
+ "motif": "1 2 1 7,",
+ "room": {
+  "rt60": 3.6,
+  "wet": 0.9
  },
- &quot;master&quot;: {
-  &quot;lufs&quot;: -20,
-  &quot;tape&quot;: 0.3
+ "master": {
+  "lufs": -20,
+  "tape": 0.3
  },
- &quot;layers&quot;: {
-  &quot;lead&quot;: {
-   &quot;role&quot;: &quot;lead&quot;,
-   &quot;inst&quot;: &quot;bowed&quot;,
-   &quot;pan&quot;: 0.15,
-   &quot;send&quot;: 0.6,
-   &quot;gain&quot;: 0.85
+ "layers": {
+  "lead": {
+   "role": "lead",
+   "inst": "bowed",
+   "pan": 0.15,
+   "send": 0.6,
+   "gain": 0.85
   },
-  &quot;drone&quot;: {
-   &quot;role&quot;: &quot;pad&quot;,
-   &quot;inst&quot;: &quot;bowed&quot;,
-   &quot;center&quot;: 40,
-   &quot;n&quot;: 2,
-   &quot;send&quot;: 0.5,
-   &quot;gain&quot;: 0.7
+  "drone": {
+   "role": "pad",
+   "inst": "bowed",
+   "center": 40,
+   "n": 2,
+   "send": 0.5,
+   "gain": 0.7
   },
-  &quot;pad&quot;: {
-   &quot;role&quot;: &quot;pad&quot;,
-   &quot;inst&quot;: &quot;pad&quot;,
-   &quot;center&quot;: 52,
-   &quot;n&quot;: 3,
-   &quot;send&quot;: 0.55,
-   &quot;gain&quot;: 0.4
+  "pad": {
+   "role": "pad",
+   "inst": "pad",
+   "center": 52,
+   "n": 3,
+   "send": 0.55,
+   "gain": 0.4
   },
-  &quot;bass&quot;: {
-   &quot;role&quot;: &quot;bass&quot;,
-   &quot;inst&quot;: &quot;bass&quot;,
-   &quot;pattern&quot;: &quot;r - - 5 -&quot;,
-   &quot;send&quot;: 0.2,
-   &quot;gain&quot;: 0.7
+  "bass": {
+   "role": "bass",
+   "inst": "bass",
+   "pattern": "r - - 5 -",
+   "send": 0.2,
+   "gain": 0.7
   },
-  &quot;step&quot;: {
-   &quot;role&quot;: &quot;perc&quot;,
-   &quot;sub&quot;: 1,
-   &quot;pattern&quot;: &quot;k - - k -&quot;,
-   &quot;send&quot;: 0.3,
-   &quot;gain&quot;: 0.5
+  "step": {
+   "role": "perc",
+   "sub": 1,
+   "pattern": "k - - k -",
+   "send": 0.3,
+   "gain": 0.5
   },
-  &quot;tick&quot;: {
-   &quot;role&quot;: &quot;perc&quot;,
-   &quot;sub&quot;: 2,
-   &quot;pattern&quot;: &quot;- - - t - - - - t -&quot;,
-   &quot;send&quot;: 0.4,
-   &quot;gain&quot;: 0.3
+  "tick": {
+   "role": "perc",
+   "sub": 2,
+   "pattern": "- - - t - - - - t -",
+   "send": 0.4,
+   "gain": 0.3
   },
-  &quot;glass&quot;: {
-   &quot;role&quot;: &quot;sparkle&quot;,
-   &quot;inst&quot;: &quot;glass&quot;,
-   &quot;density&quot;: 0.3,
-   &quot;center&quot;: 80,
-   &quot;send&quot;: 0.9,
-   &quot;gain&quot;: 0.35
+  "glass": {
+   "role": "sparkle",
+   "inst": "glass",
+   "density": 0.3,
+   "center": 80,
+   "send": 0.9,
+   "gain": 0.35
   }
  },
- &quot;phrases&quot;: {
-  &quot;a&quot;: &quot;1:1 2:1 1:1 7,:2 | 1:1 3:1 2:1 1:2 | 1:1 2:1 1:1 7,:2 | 2:1 1:1 2:1 3:2&quot;,
-  &quot;b&quot;: &quot;5:2 6:1 5:1 4:1 | 3:2 2:1 1:2 | 4:1 3:1 4:1 3:2 | 3:1 1:4&quot;,
-  &quot;c&quot;: &quot;5:1 5:1 6:1 5:2 | 4:1 4:1 5:1 4:2 | 3:1 2:1 3:1 2:2 | 1:5&quot;
+ "phrases": {
+  "a": "1:1 2:1 1:1 7,:2 | 1:1 3:1 2:1 1:2 | 1:1 2:1 1:1 7,:2 | 2:1 1:1 2:1 3:2",
+  "b": "5:2 6:1 5:1 4:1 | 3:2 2:1 1:2 | 4:1 3:1 4:1 3:2 | 3:1 1:4",
+  "c": "5:1 5:1 6:1 5:2 | 4:1 4:1 5:1 4:2 | 3:1 2:1 3:1 2:2 | 1:5"
  },
- &quot;progs&quot;: {
-  &quot;a&quot;: &quot;Em | F | Em | F&quot;,
-  &quot;b&quot;: &quot;Am | G | F | Em&quot;,
-  &quot;c&quot;: &quot;Em | Am | F | Em&quot;
+ "progs": {
+  "a": "Em | F | Em | F",
+  "b": "Am | G | F | Em",
+  "c": "Em | Am | F | Em"
  },
- &quot;sections&quot;: [
+ "sections": [
   {
-   &quot;name&quot;: &quot;intro&quot;,
-   &quot;chords&quot;: &quot;Em | F&quot;,
-   &quot;layers&quot;: {
-    &quot;drone&quot;: 0.7,
-    &quot;pad&quot;: 0.4,
-    &quot;glass&quot;: 0.4
+   "name": "intro",
+   "chords": "Em | F",
+   "layers": {
+    "drone": 0.7,
+    "pad": 0.4,
+    "glass": 0.4
    }
   },
   {
-   &quot;name&quot;: &quot;A&quot;,
-   &quot;chords&quot;: &quot;@a @b&quot;,
-   &quot;layers&quot;: {
-    &quot;lead&quot;: 0.8,
-    &quot;drone&quot;: 0.7,
-    &quot;pad&quot;: 0.4,
-    &quot;bass&quot;: 0.5,
-    &quot;step&quot;: 0.5,
-    &quot;glass&quot;: 0.4
+   "name": "A",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 0.8,
+    "drone": 0.7,
+    "pad": 0.4,
+    "bass": 0.5,
+    "step": 0.5,
+    "glass": 0.4
    },
-   &quot;melody&quot;: &quot;a b&quot;
+   "melody": "a b"
   },
   {
-   &quot;name&quot;: &quot;B&quot;,
-   &quot;chords&quot;: &quot;@c @a&quot;,
-   &quot;layers&quot;: {
-    &quot;lead&quot;: 1,
-    &quot;drone&quot;: 0.8,
-    &quot;pad&quot;: 0.5,
-    &quot;bass&quot;: 0.7,
-    &quot;step&quot;: 0.7,
-    &quot;tick&quot;: 0.6,
-    &quot;glass&quot;: 0.6
+   "name": "B",
+   "chords": "@c @a",
+   "layers": {
+    "lead": 1,
+    "drone": 0.8,
+    "pad": 0.5,
+    "bass": 0.7,
+    "step": 0.7,
+    "tick": 0.6,
+    "glass": 0.6
    },
-   &quot;melody&quot;: &quot;c a&quot;
+   "melody": "c a"
   },
   {
-   &quot;name&quot;: &quot;C&quot;,
-   &quot;chords&quot;: &quot;@b @c&quot;,
-   &quot;layers&quot;: {
-    &quot;lead&quot;: 1,
-    &quot;drone&quot;: 0.9,
-    &quot;pad&quot;: 0.5,
-    &quot;bass&quot;: 0.8,
-    &quot;step&quot;: 0.9,
-    &quot;tick&quot;: 0.8,
-    &quot;glass&quot;: 0.8
+   "name": "C",
+   "chords": "@b @c",
+   "layers": {
+    "lead": 1,
+    "drone": 0.9,
+    "pad": 0.5,
+    "bass": 0.8,
+    "step": 0.9,
+    "tick": 0.8,
+    "glass": 0.8
    },
-   &quot;melody&quot;: &quot;b c&quot;,
-   &quot;xform&quot;: {
-    &quot;orn&quot;: 0.25
+   "melody": "b c",
+   "xform": {
+    "orn": 0.25
    }
   },
   {
-   &quot;name&quot;: &quot;A2&quot;,
-   &quot;chords&quot;: &quot;@a @b&quot;,
-   &quot;layers&quot;: {
-    &quot;lead&quot;: 1,
-    &quot;drone&quot;: 0.8,
-    &quot;pad&quot;: 0.5,
-    &quot;bass&quot;: 0.7,
-    &quot;step&quot;: 0.7,
-    &quot;tick&quot;: 0.6,
-    &quot;glass&quot;: 0.6
+   "name": "A2",
+   "chords": "@a @b",
+   "layers": {
+    "lead": 1,
+    "drone": 0.8,
+    "pad": 0.5,
+    "bass": 0.7,
+    "step": 0.7,
+    "tick": 0.6,
+    "glass": 0.6
    },
-   &quot;melody&quot;: &quot;a b&quot;,
-   &quot;xform&quot;: {
-    &quot;oct&quot;: 1
+   "melody": "a b",
+   "xform": {
+    "oct": 1
    }
   },
   {
-   &quot;name&quot;: &quot;coda&quot;,
-   &quot;chords&quot;: &quot;Em | Em&quot;,
-   &quot;layers&quot;: {
-    &quot;drone&quot;: 0.7,
-    &quot;pad&quot;: 0.4,
-    &quot;glass&quot;: 0.4
+   "name": "coda",
+   "chords": "Em | Em",
+   "layers": {
+    "drone": 0.7,
+    "pad": 0.4,
+    "glass": 0.4
    },
-   &quot;rit&quot;: 2,
-   &quot;dyn&quot;: [
+   "rit": 2,
+   "dyn": [
     0.8,
     0.4
    ]
   }
  ]
-}</code></pre><p class="small">The renderer is <code>gdmusic</code>, vendored in <code>tools/gdmusic</code> from the gdada repository.</p></section>
-</main>
-<footer class="foot">
-  <div><p>Scores by SolutionsAsService, rendered by <code>gdmusic</code>: the same score is always the same audio. Not affiliated with Mojang or Microsoft; Minecraft is a trademark of its owner.</p>
-  <p class="small">Every figure here is computed from the scores and the rendered audio. How a track sounds, and how it plays in the game, is unverified until a person has heard it there.</p></div>
-  <p class="foot-links"><a href="https://github.com/SolutionsAsService/minecraft-mod-music">Source on GitHub</a> · <a href="mod.html">The mod</a> · <a href="about.html">About</a></p>
-</footer>
-<div id="bar" class="bar" hidden role="region" aria-label="Player">
-  <button id="bar-play" class="bar-play" type="button" aria-label="Play or pause" aria-pressed="false"><span class="ico" aria-hidden="true"></span></button>
-  <div class="bar-who"><b id="bar-title">Nothing playing</b><span id="bar-sub"></span></div>
-  <span id="bar-cur" class="time">0:00</span>
-  <div id="bar-seek" class="bar-seek" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i class="head"></i></div>
-  <span id="bar-dur" class="time">0:00</span>
-  <button id="bar-mode" class="bar-btn" type="button" aria-pressed="true" title="Loop this track, or play on down the list">Loop</button>
-  <label class="bar-vol"><span class="sr">Volume</span><input id="bar-vol" type="range" min="0" max="1" step="0.05" value="1"></label>
-</div>
-<script src="player.js" defer></script>
-</body>
-</html>
+}</code></pre><p class="small">The renderer is <code>gdmusic</code>, vendored in <code>tools/gdmusic</code> from the gdada repository.</p></section><!--]--></main><footer class="foot"><div><p>Scores by SolutionsAsService, rendered by <code>gdmusic</code>: the same score is always the same audio. Not affiliated with Mojang or Microsoft; Minecraft is a trademark of its owner.</p><p class="small">Every figure here is computed from the scores and the rendered audio. How a track sounds, and how it plays in the game, is unverified until a person has heard it there.</p></div><p class="foot-links"><a href="https://github.com/SolutionsAsService/minecraft-mod-music">Source on GitHub</a> · <a href="/mod" class="">The mod</a> · <a href="/about" class="">About</a></p></footer><!----></div></div>
+
+
+</body></html>

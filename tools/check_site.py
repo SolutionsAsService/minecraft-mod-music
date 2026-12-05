@@ -121,19 +121,23 @@ pages = sorted(SITE.glob("*.html"))
 check(len(pages) == 7 + len(tracks), f"expected {7 + len(tracks)} pages, found {len(pages)}")
 for p in pages:
     h = p.read_text(encoding="utf-8")
-    check('<link rel="icon" href="favicon.svg" type="image/svg+xml">' in h, f"{p.name}: favicon link")
+    check('<link rel="icon" href="/favicon.svg" type="image/svg+xml">' in h, f"{p.name}: favicon link")
     check(re.search(r'<link rel="canonical" href="' + re.escape(DOMAIN), h) is not None, f"{p.name}: canonical")
-    check(h.count("<h1") == 1, f"{p.name}: needs exactly one h1")
+    check(h.count("<h1") == 1, f"{p.name}: needs exactly one h1 (rendered by the Vue app)")
+    check('data-server-rendered="true"' in h, f"{p.name}: not prerendered")
     check("Terraria" not in h.replace("Terraria Music library", ""), f"{p.name}: mentions Terraria")
     for ref in re.findall(r'(?:href|src)="([^"#]+)', h):
         if ref.startswith(("http://", "https://", "mailto:")):
             check(ref.startswith((DOMAIN, "https://github.com/SolutionsAsService/")), f"{p.name}: external reference {ref}")
             continue
-        check((SITE / ref).exists(), f"{p.name}: broken link {ref}")
-css = (SITE / "style.css").read_text(encoding="utf-8")
+        r = ref.lstrip("/")
+        ok = (SITE / r).exists() or (r == "" and (SITE / "index.html").exists()) or (SITE / (r + ".html")).exists()
+        check(ok, f"{p.name}: broken link {ref}")
+css = "".join(f.read_text(encoding="utf-8") for f in (SITE / "assets").glob("*.css"))
+check(css != "", "no built css in site/assets (run npm run build)")
 check("\r" not in css, "style.css has CRLF")
 for g in ("khemet", "olympia", "asgard"):
-    check(f"body.m-{g}" in css, f"style.css: no theme for {g}")
+    check(f".m-{g}" in css, f"style.css: no theme for {g}")
 for f in ("vercel.json", "site/vercel.json"):
     v = json.loads((ROOT / f).read_text(encoding="utf-8"))
     check(v.get("framework") is None and v.get("cleanUrls") is True and v.get("fluid") is True, f"{f}: framework null, cleanUrls, fluid")

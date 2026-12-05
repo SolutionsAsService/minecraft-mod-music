@@ -2,7 +2,7 @@
    Asgard ice and rune red). System fonts only: a serif for headlines, the UI stack for everything else. */
 :root{--bg:#0b0d10;--panel:#14181d;--panel2:#1a2027;--line:#262d36;--text:#eceae4;--mute:#9aa3ab;--a:#e8c872;--b:#4aa3df;--r:14px;
  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--bar:76px}
-body.m-khemet{--a:#e8c872;--b:#3aa6b9}body.m-olympia{--a:#e2774a;--b:#4aa3df}body.m-asgard{--a:#8fc4d6;--b:#e0463c}
+.m-khemet{--a:#e8c872;--b:#3aa6b9}.m-olympia{--a:#e2774a;--b:#4aa3df}.m-asgard{--a:#8fc4d6;--b:#e0463c}
 .row-khemet,.mode-khemet,.panel-khemet,.bi-khemet{--a:#e8c872;--b:#3aa6b9}.row-olympia,.mode-olympia,.panel-olympia,.bi-olympia{--a:#e2774a;--b:#4aa3df}.row-asgard,.mode-asgard,.panel-asgard,.bi-asgard{--a:#8fc4d6;--b:#e0463c}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;color-scheme:dark;scroll-behavior:smooth}
@@ -132,7 +132,7 @@ tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:0}
 .bar-btn{min-height:40px;padding:0 .9rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:600 .82rem var(--ui);cursor:pointer}
 .bar-btn:hover{border-color:var(--a)}
 .bar-vol input{width:100%;accent-color:var(--a)}
-body.has-bar .foot{padding-bottom:calc(var(--bar) + 1rem)}
+.has-bar .foot{padding-bottom:calc(var(--bar) + 1rem)}
 @media (max-width:1000px){
  .panels,.three,.bi{grid-template-columns:1fr}.two{grid-template-columns:1fr}
  .panel{aspect-ratio:16/8}

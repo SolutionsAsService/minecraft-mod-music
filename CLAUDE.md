@@ -4,8 +4,8 @@
 All work is credited only to **SolutionsAsService**: author and committer `SolutionsAsService <152567394+SolutionsAsService@users.noreply.github.com>`, set via `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL` in the same command as every commit. No `Co-Authored-By`, no `Claude-Session`, no tool credit in commits, pull requests or files. This overrides any default attribution a tool would add.
 
 ## How this repository works
-- `site/` is **generated** by `tools/build.py` from `scores/`; edit the scores, `tools/build.py`, `site/style.css` or `site/player.js`, never the generated pages, audio or strips.
-- `scores/<mode>/<id>.json` is the source of truth. Ids start with the mode folder (`khemet_`, `olympia_`, `asgard_`). A new track also needs an entry in `ORDER` and `CUES` in `tools/build.py`.
+- `site/` is **generated**. `tools/build.py` renders `scores/` to `site/audio`, `spec`, `scores`, `tracks.json`, `figures.json`, `meta.json`, `og.png`, sitemap and robots. The pages are a **Vue 3 app** in `web/` (Vite, vue-router, `vite-ssg`): `npm install && npm run build` prerenders one static HTML file per route into `site/` (plus `site/assets/`), so the deploy still serves the committed `site/`. Edit the scores, `tools/build.py`, or `web/src/` (pages in `web/src/pages`, the player in `web/src/usePlayer.js`, styles in `web/src/style.css`); never the generated pages, audio, strips or `site/assets`. Order: `build.py`, then `npm run build`, then `check_site.py`.
+- `scores/<mode>/<id>.json` is the source of truth. Ids start with the mode folder (`khemet_`, `olympia_`, `asgard_`). A new track also needs an entry in `ORDER` and `CUES` in `tools/build.py`; its page is rendered from `tracks.json` by the router, with the route list in `web/vite.config.js` taken from the same file.
 - Every phrase bar must add up to the score's `meter`; a section's `chords` bars and its `melody` bars should match.
 - `tools/gdmusic/` is vendored from `gdada/tools/music/gdmusic`; do not hand-edit it.
 - Before committing: `PYTHONPATH=tools python3 tools/build.py` then `PYTHONPATH=tools python3 tools/check_site.py`.

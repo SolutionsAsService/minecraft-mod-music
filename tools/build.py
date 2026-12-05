@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Render every score in scores/ with the vendored gdmusic, then write the static site into site/.
+"""Render every score in scores/ with the vendored gdmusic, then write the site data into site/.
 
     PYTHONPATH=tools python3 tools/build.py            # needs numpy, Pillow, soundfile
     PYTHONPATH=tools python3 tools/build.py --force    # ignore the render cache
 
 Inputs : scores/<mode>/<id>.json   (gdmusic scores; the source of truth for the library)
-Outputs: site/audio/<id>.ogg, site/spec/<id>.png, site/scores/<id>.json, site/tracks.json, site/figures.json, site/*.html, sitemap, robots, og.png
+Outputs: site/audio/<id>.ogg, site/spec/<id>.png, site/scores/<id>.json, site/tracks.json, site/figures.json, site/meta.json, sitemap, robots, og.png
+The pages themselves are a Vue 3 app in web/ (npm run build renders one static HTML file per route into site/).
 Everything shown on the site is computed here from the scores and the rendered audio; tools/check_site.py re-derives it.
 """
 from __future__ import annotations
@@ -207,91 +208,9 @@ def art(game: str, uid: str = "a") -> str:
     return f'<svg class="art art-{game}" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{body}</svg>'
 
 
-def mark() -> str:
-    return ('<svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14181d"/>'
-            '<rect x="6" y="8" width="20" height="4" rx="2" fill="#e8c872"/><rect x="6" y="14" width="20" height="4" rx="2" fill="#4aa3df"/><rect x="6" y="20" width="20" height="4" rx="2" fill="#e0463c"/></svg>')
-
-
-# ---------------------------------------------------------------- pages
 def mmss(s: float) -> str:
     s = int(round(s))
     return f"{s // 60}:{s % 60:02d}"
-
-
-def nav(cur):
-    items = [("index", "Listen"), ("khemet", "Khemet"), ("olympia", "Olympia"), ("asgard", "Asgard"), ("mod", "The mod"), ("scores", "Scores"), ("about", "About")]
-    a = "".join(f'<a href="{s}.html"{" aria-current=page" if s == cur else ""}>{n}</a>' for s, n in items)
-    return f'<nav aria-label="Main">{a}</nav>'
-
-
-BAR = """<div id="bar" class="bar" hidden role="region" aria-label="Player">
-  <button id="bar-play" class="bar-play" type="button" aria-label="Play or pause" aria-pressed="false"><span class="ico" aria-hidden="true"></span></button>
-  <div class="bar-who"><b id="bar-title">Nothing playing</b><span id="bar-sub"></span></div>
-  <span id="bar-cur" class="time">0:00</span>
-  <div id="bar-seek" class="bar-seek" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i class="head"></i></div>
-  <span id="bar-dur" class="time">0:00</span>
-  <button id="bar-mode" class="bar-btn" type="button" aria-pressed="true" title="Loop this track, or play on down the list">Loop</button>
-  <label class="bar-vol"><span class="sr">Volume</span><input id="bar-vol" type="range" min="0" max="1" step="0.05" value="1"></label>
-</div>"""
-
-
-def page(slug, title, desc, body, cur, mode=None):
-    url = f"{DOMAIN}/" if slug == "index" else f"{DOMAIN}/{slug}"
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)}</title>
-<meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{url}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0b0d10">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{DOMAIN}/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
-</head>
-<body class="m-{mode or 'all'}">
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <a class="brand" href="index.html" aria-label="{TITLE}, home">{mark()}<span>Minecraft <b>Mod Music</b></span></a>
-  {nav(cur)}
-</header>
-<main id="main">
-{body}
-</main>
-<footer class="foot">
-  <div><p>Scores by SolutionsAsService, rendered by <code>gdmusic</code>: the same score is always the same audio. Not affiliated with Mojang or Microsoft; Minecraft is a trademark of its owner.</p>
-  <p class="small">Every figure here is computed from the scores and the rendered audio. How a track sounds, and how it plays in the game, is unverified until a person has heard it there.</p></div>
-  <p class="foot-links"><a href="https://github.com/SolutionsAsService/minecraft-mod-music">Source on GitHub</a> · <a href="mod.html">The mod</a> · <a href="about.html">About</a></p>
-</footer>
-{BAR}
-<script src="player.js" defer></script>
-</body>
-</html>
-"""
-
-
-def row(t, long=False):
-    g = GAMES[t["game"]]
-    return f"""<li class="row row-{t['game']}" data-id="{t['id']}" data-dur="{t['duration_s']}" data-play="audio/{t['id']}.ogg" data-title="{E(t['title'])}" data-cue="{E(t['cue'])}" data-game="{g['name']}" data-strip="spec/{t['id']}.png">
-  <button class="pl" type="button" aria-label="Play {E(t['title'])}" aria-pressed="false"><span class="ico" aria-hidden="true"></span></button>
-  <div class="meta"><a class="ti" href="t-{t['id']}.html">{E(t['title'])}</a><span class="sub"><b class="chip chip-{t['game']}">{E(t['cue'])}</b>{mmss(t['duration_s'])} · {t['tempo']} bpm · {E(t['tonic'])} {E(t['mode'].replace('_', ' '))}</span></div>
-  <div class="strip" role="slider" tabindex="0" aria-label="Position in {E(t['title'])}" aria-valuemin="0" aria-valuemax="{int(t['duration_s'])}" aria-valuenow="0" style="background-image:url(spec/{t['id']}.png)"><i class="head"></i></div>
-</li>"""
-
-
-def rows(ts):
-    return '<ul class="list">' + "".join(row(t) for t in ts) + "</ul>"
-
-
-def sounds_json(game: str, ts) -> str:
-    from export_pack import sounds_for
-    return json.dumps(sounds_for(GAMES[game]["modid"], [t["id"] for t in ts]), indent=2)
 
 
 def jar_info():
@@ -299,119 +218,6 @@ def jar_info():
     if not p.exists():
         return None
     return dict(name=JAR, size=p.stat().st_size, sha=hashlib.sha256(p.read_bytes()).hexdigest())
-
-
-def build_pages(tracks, figs):
-    by_game = {g: [t for t in tracks if t["game"] == g] for g in GAMES}
-    total = sum(t["duration_s"] for t in tracks)
-    jar = jar_info()
-    pages = []
-
-    # ---- home
-    panels = "".join(f"""<a class="panel panel-{g}" href="{g}.html">{art(g, 'p')}<span class="shade" aria-hidden="true"></span>
-  <span class="pn"><small>{E(GAMES[g]['line'])}</small><strong>{GAMES[g]['name']}</strong><em>{len(ts)} tracks · {mmss(sum(t['duration_s'] for t in ts))}</em></span></a>""" for g, ts in by_game.items())
-    sections = "".join(f"""<section class="mode mode-{g}" aria-labelledby="h-{g}"><div class="mode-head"><h2 id="h-{g}">{GAMES[g]['name']}</h2><p>{GAMES[g]['blurb']}</p><a class="more" href="{g}.html">All {GAMES[g]['name']} tracks →</a></div>{rows(ts)}</section>"""
-                       for g, ts in by_game.items())
-    cue_cards = "".join(f'<li><b>{c}</b><span>{d}</span></li>' for c, d in [
-        ("Day and night", "Inside each mod's own biomes the track follows the sun."),
-        ("Shrines", "Near an altar, a temple or a rune circle, the shrine piece takes over."),
-        ("Underground", "Below the surface with no sky overhead: the slow, sparse pieces."),
-        ("Bosses", "A boss close by starts its own theme at once and loops until it is gone."),
-        ("Heights", "Olympus plays on high ground, from y 130 up.")])
-    dl = (f'<a class="btn btn-line" href="downloads/{jar["name"]}" download>Download the mod · {jar["size"] / 1048576:.1f} MB</a>' if jar else "")
-    body = f"""
-<section class="hero" aria-labelledby="h1">
-  <p class="eyebrow">Fabric · Minecraft 1.21.4</p>
-  <h1 id="h1">Music for Khemet, Olympia and&nbsp;Asgard.</h1>
-  <p class="lede"><strong>{len(tracks)} tracks, {mmss(total)}.</strong> Written as data, rendered by code, and played by cue inside the mods: by day and by night, at the altar, underground, in the boss fight.</p>
-  <p class="actions"><button class="btn btn-primary" type="button" id="play-first">▶ Play something</button> {dl} <a class="btn" href="mod.html">How the mod works</a></p>
-</section>
-<section class="panels" aria-label="The three worlds">{panels}</section>
-{sections}
-<section class="cues" aria-labelledby="h-cues"><h2 id="h-cues">What plays when</h2><ul>{cue_cards}</ul><p><a class="more" href="mod.html">Cues, commands and install →</a></p></section>"""
-    pages.append(("index", f"{TITLE} · music for the Khemet, Olympia and Asgard mods", f"{len(tracks)} tracks for the Khemet, Olympia and Asgard Minecraft mods, played by cue: day, night, shrine, underground and boss. Listen, read the scores, get the mod.", body, "index", None))
-
-    # ---- mode pages
-    for g, ts in by_game.items():
-        gi = GAMES[g]
-        cards = ""
-        for t in ts:
-            cards += f"""<article class="card">{row(t).replace('<li', '<div', 1).replace('</li>', '</div>')}
-<p>{E(t['blurb'])}</p><p class="when"><b>{E(t['cue'])}</b> {E(t['trigger'])} <a href="t-{t['id']}.html">Score and notes →</a></p></article>"""
-        body = f"""<section class="modehero modehero-{g}">{art(g, 'h')}<span class="shade" aria-hidden="true"></span><div class="mh-text"><p class="eyebrow">{E(gi['line'])}</p><h1>{gi['name']}</h1>
-<p class="lede">{gi['blurb']}</p><p class="small">{len(ts)} tracks, {mmss(sum(t['duration_s'] for t in ts))}. Mod: <a href="https://github.com/SolutionsAsService/{gi['repo']}"><code>{gi['repo']}</code></a>, namespace <code>{gi['modid']}</code>.</p></div></section>
-<section class="cards">{cards}</section>"""
-        pages.append((g, f"{gi['name']} · {TITLE}", f"The {len(ts)} {gi['name']} tracks for Minecraft: day, night, shrine, underground and boss, with scores and loops.", body, g, g))
-
-    # ---- track pages
-    for t in tracks:
-        g = t["game"]
-        gi = GAMES[g]
-        secs = "".join(
-            f'<li style="flex:{s["end_s"] - s["start_s"]:.2f}" title="{E(s["name"])}: bars {s["start_bar"]}–{s["start_bar"] + s["bars"] - 1}, {mmss(s["start_s"])}–{mmss(s["end_s"])}"><span>{E(s["name"])}</span><em>{mmss(s["start_s"])}</em></li>'
-            for s in t["sections"])
-        form = "; ".join(f'{E(s["name"])} (bars {s["start_bar"]}–{s["start_bar"] + s["bars"] - 1}, {mmss(s["start_s"])})' for s in t["sections"])
-        sj = sounds_json(g, [t])
-        meter = f'{t["meter"]}/4' if t["meter"] != 6 else "6/8"
-        body = f"""<section class="trackhead trackhead-{g}"><p class="eyebrow"><a href="{g}.html">{gi['name']}</a> · {E(t['role'])}</p><h1>{E(t['title'])}</h1><p class="lede">{E(t['blurb'])}</p></section>
-<section class="stage"><ul class="list list-solo">{row(t)}</ul><ol class="form" aria-label="Form of the piece">{secs}</ol></section>
-<section class="facts"><dl><div><dt>Key</dt><dd>{E(t['tonic'])} {E(t['mode'].replace('_', ' '))}</dd></div><div><dt>Tempo</dt><dd>{t['tempo']} bpm</dd></div><div><dt>Meter</dt><dd>{meter}</dd></div>
- <div><dt>Loop</dt><dd>{mmss(t['duration_s'])} · {t['bars']} bars</dd></div><div><dt>Loudness</dt><dd>{t['lufs']} LUFS</dd></div><div><dt>Loop seam</dt><dd>{t['seam_ratio']} <small>under 1.5 is clean</small></dd></div></dl>
- <p><b>Instruments</b> {E(', '.join(t['instruments']))}.</p><p><b>Form</b> {form}.</p>
- <p class="dl"><a class="btn" href="audio/{t['id']}.ogg" download>Download OGG · {t['ogg_bytes'] // 1024} KB</a> <a class="btn" href="scores/{t['id']}.json" download>Download score · JSON</a></p></section>
-<section class="use"><h2>In the game</h2><p><b>{E(t['cue'])}.</b> {E(t['trigger'])}. The sound event is <code>{gi['modid']}:music.{t['id']}</code>; the cue rules are in <code>assets/{gi['modid']}/music_cues.json</code> in the mod.</p>
-<pre><code>{E(sj)}</code></pre></section>"""
-        pages.append((f"t-{t['id']}", f"{t['title']} · {gi['name']} · {TITLE}", f"{t['title']}: {t['blurb']}", body, g, g))
-
-    # ---- the mod
-    cue_rows = "".join(f"<tr><th scope='row'>{E(t['title'])}</th><td>{GAMES[t['game']]['name']}</td><td>{E(t['cue'])}</td><td>{E(t['trigger'])}</td></tr>" for t in tracks)
-    sha = f'<p class="small">SHA-256 <code>{jar["sha"]}</code></p>' if jar else ""
-    dlbtn = (f'<a class="btn btn-primary" href="downloads/{jar["name"]}" download>Download {jar["name"]} · {jar["size"] / 1048576:.1f} MB</a>' if jar else "")
-    body = f"""<section class="hero hero-mod" aria-labelledby="h1"><p class="eyebrow">Fabric mod · client side · version 1.0.0</p><h1 id="h1">Minecraft Mod Music</h1>
-<p class="lede">All {len(tracks)} tracks in one jar, played by cue. It gives the soundtrack to installs of Khemet, Olympia and Asgard, and stands aside for any of them that already carries it.</p>
-<p class="actions">{dlbtn} <a class="btn" href="https://github.com/SolutionsAsService/minecraft-mod-music/tree/main/mod">Source</a></p>{sha}</section>
-<section class="two"><article><h2>Install</h2><ol class="steps"><li>Fabric Loader 0.16 or newer, Fabric API, Minecraft 1.21.4, Java 21.</li><li>Put <code>{JAR}</code> in <code>mods/</code> next to the mods you play: Khemet, Olympia, Asgard.</li><li>Play. Volume follows Minecraft's <em>Music</em> slider; vanilla music waits while a track plays.</li></ol>
-<p class="small">Client side only: nothing to install on a server, and nothing changes in the world.</p></article>
-<article><h2>Controls</h2><p>One command per mod, in chat:</p><pre><code>/modmusic            what is playing
-/modmusic skip       fade out, pick the next
-/modmusic off | on   silence the mod</code></pre><p class="small">Each mod that carries its own music has the same command under its own name: <code>/khemetmusic</code>, <code>/olympiamusic</code>, <code>/asgardmusic</code>.</p></article></section>
-<section class="three"><article><h2>How it decides</h2><p>Once a second a client tick looks at the player: a boss within 48 to 64 blocks, an altar within 8, the height, whether the sky is open, the time of day, and the mod's own biome tags. The strongest cue wins: boss, shrine, high ground, underground, then day or night.</p></article>
-<article><h2>How it moves</h2><p>A new track fades in over two seconds and out over three. A boss takes over at once and loops until it is gone. Anything else waits six seconds to be sure you have really moved on, and tracks are spaced by a pause of 25 to 75 seconds, like vanilla.</p></article>
-<article><h2>It is data</h2><p>What plays where is a small JSON file per mod (<code>music_cues.json</code>): biome tags, boss ids, altar block suffixes, track lists. Change it in a resource pack and the music changes.</p></article></section>
-<section class="builtin"><h2>Already inside the three mods</h2><p>Each mod also carries its own six tracks and the same engine, so it plays without this jar. A mod with its own music marks itself in <code>fabric.mod.json</code> and this mod skips it.</p>
-<ul class="bi">{"".join(f'<li class="bi-{g}"><a href="https://github.com/SolutionsAsService/{GAMES[g]["repo"]}"><b>{GAMES[g]["name"]}</b><span>{GAMES[g]["repo"]} · 6 tracks</span></a></li>' for g in GAMES)}</ul></section>
-<section class="prose wide"><h2>Every cue</h2><div class="tablewrap"><table><thead><tr><th>Track</th><th>Mod</th><th>Cue</th><th>Plays when</th></tr></thead><tbody>{cue_rows}</tbody></table></div>
-<h2>What is checked, and what is not</h2><ul><li><b>Checked.</b> The mod and the three wired mods compile against 1.21.4 with the Mojang mappings; the jar holds {len(tracks)} Ogg files and every sound event in its <code>sounds.json</code> resolves to one; the three mods pass their own validation and lint.</li>
-<li><b>Not checked.</b> Nobody has run a Minecraft client with this yet. The cue distances and heights are first guesses, the fades are untested by ear, and how the tracks sound under play is unknown.</li></ul></section>"""
-    pages.append(("mod", f"The mod · {TITLE}", "Minecraft Mod Music: a Fabric mod with 18 tracks for the Khemet, Olympia and Asgard mods, played by cue. Download, install, controls, every cue.", body, "mod", None))
-
-    # ---- scores
-    ex = json.dumps(json.loads((ROOT / "scores" / "olympia" / "olympia_labyrinth.json").read_text(encoding="utf-8")), indent=1)
-    body = f"""<section class="trackhead"><p class="eyebrow">The format</p><h1>Scores</h1><p class="lede">A score is one JSON file. The same score always renders the same audio, so the file is the music.</p></section>
-<section class="prose">
-<h2>What is in one</h2>
-<ul><li><code>tempo</code>, <code>meter</code> (beats per bar: 3, 4, 5 or 6 here), <code>key</code>, <code>mode</code> (major, dorian, phrygian, lydian, mixolydian, aeolian, harmonic_minor …), and a <code>seed</code> for the small human wobbles.</li>
-<li><code>layers</code>: a role (<code>lead</code>, <code>double</code>, <code>pad</code>, <code>bass</code>, <code>arp</code>, <code>comp</code>, <code>perc</code>, <code>sparkle</code>) and an instrument (<code>bowed</code>, <code>wflute</code>, <code>harp</code>, <code>kalimba</code>, <code>glass</code> …).</li>
-<li><code>phrases</code>: a melody in scale degrees, <code>5,:1 1:1.5</code> meaning degree 5 an octave down for one beat, then degree 1 for a beat and a half. Every bar adds up to the meter.</li>
-<li><code>progs</code> and <code>sections</code>: chords per bar and which layers play how loudly in each part. A section can change <code>mode</code>: The Sun Pharaoh turns from D harmonic minor to D major. The last section is a quiet chord pair that leads back into the first, so the loop closes.</li></ul>
-<h2>Render</h2><pre><code>pip install numpy pillow soundfile
-PYTHONPATH=tools python3 tools/build.py</code></pre>
-<h2>A whole score: {E(next(t['title'] for t in tracks if t['id'] == 'olympia_labyrinth'))}</h2><p>In 5/4, so every phrase has five beats a bar.</p>
-<pre><code>{E(ex)}</code></pre><p class="small">The renderer is <code>gdmusic</code>, vendored in <code>tools/gdmusic</code> from the gdada repository.</p></section>"""
-    pages.append(("scores", f"Scores · {TITLE}", "How a Minecraft Mod Music score is written: key, mode, layers, phrases, sections.", body, "scores", None))
-
-    # ---- about
-    meas = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(str(b))}</td><td>{E(c)}</td></tr>' for a, b, c in figs)
-    body = f"""<section class="trackhead"><p class="eyebrow">About</p><h1>What this is, and how sure</h1><p class="lede">A library of music for three Minecraft mods, with a player, the scores behind every track, and a mod that plays them. The Minecraft sibling of the Terraria Music library.</p></section>
-<section class="prose"><h2>Measured</h2><p>From the rendered audio, computed by <code>tools/build.py</code> and re-derived by <code>tools/check_site.py</code>.</p>
-<div class="tablewrap"><table><thead><tr><th>Figure</th><th>Value</th><th>How</th></tr></thead><tbody>{meas}</tbody></table></div>
-<h2>Not verified</h2>
-<ul><li><b>How it sounds.</b> Nobody has listened to these as music critics; the loudness and seam numbers show clean loops, not good music.</li>
-<li><b>In the game.</b> The Java compiles against Minecraft 1.21.4; it has not been run in a client. Cue distances, heights and fades are first guesses.</li>
-<li><b>Taste.</b> The tracks come from small rule-based instruments (flute, harp, bowed strings, music box), not recordings. The Egyptian, Greek and Norse flavour is in the modes and instruments, not in historical instruments.</li></ul>
-<h2>Credit</h2><p>Scores and code by SolutionsAsService. Built with <code>gdmusic</code>.</p></section>"""
-    pages.append(("about", f"About · {TITLE}", "What Minecraft Mod Music measures, what it does not, and who made it.", body, "about", None))
-    return pages
 
 
 def compute_figures(tracks):
@@ -460,13 +266,13 @@ def main():
     (SITE / "tracks.json").write_text(json.dumps(tracks, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     (SITE / "figures.json").write_text(json.dumps([{"label": a, "value": b, "how": c} for a, b, c in figs], indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     make_og(tracks)
-    pages = build_pages(tracks, figs)
-    for slug, title, desc, body, cur, mode in pages:
-        (SITE / f"{slug}.html").write_text(page(slug, title, desc, body, cur, mode), encoding="utf-8", newline="\n")
-    urls = [f"{DOMAIN}/" if s == "index" else f"{DOMAIN}/{s}" for s, *_ in pages]
+    jar = jar_info()
+    (SITE / "meta.json").write_text(json.dumps({"jar": jar}, indent=2) + "\n", encoding="utf-8", newline="\n")
+    slugs = ["", "khemet", "olympia", "asgard", "mod", "scores", "about"] + [f"t-{t['id']}" for t in tracks]
+    urls = [f"{DOMAIN}/{s}" for s in slugs]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8", newline="\n")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8", newline="\n")
-    print(f"built {len(pages)} pages, {len(tracks)} tracks")
+    print(f"built data for {len(slugs)} pages, {len(tracks)} tracks; run `npm run build` to render the pages")
 
 
 if __name__ == "__main__":
