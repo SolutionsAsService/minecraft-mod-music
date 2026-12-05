@@ -11,8 +11,8 @@ Live: https://minecraft-mod-music.shadw.app/
 | `tools/build.py` | renders every score to `site/audio/*.ogg` (44.1 kHz stereo), draws a spectrogram strip, writes every page and the figures |
 | `tools/check_site.py` | re-derives every figure from the audio, checks links, favicon, canonical, deploy config, the export, and that the four boss tracks name bosses that have a boss bar in the mods |
 | `tools/export_pack.py` | writes `export/<modid>/assets/<modid>/` (OGG files and `sounds.json`) for each mod |
-| `web/` | the front end: a Nuxt 3 app (Vue 3, file-based routing, static generation), seven section pages plus one page per track, dark theme, a fixed player bar that keeps playing as you move between pages |
-| `site/` | the built static site (committed): `npm run build` prerenders every route to HTML and writes `site/_nuxt/` |
+| `src/` | the front end: a SvelteKit app (Svelte 5, file-based routing, static adapter), seven section pages plus one page per track, dark theme, a fixed player bar that keeps playing as you move between pages |
+| `site/` | the built static site (committed): `npm run build` prerenders every route to `<route>.html` and writes `site/_app/` |
 | `mod-src/ModMusic.java` | the cue engine: one client class, no mixins, data-driven (`music_cues.json`); `__PKG__` is filled in per mod |
 | `mod/` | the standalone Fabric mod "Minecraft Mod Music" (Gradle project; tracks are staged into it by `tools/wire_mods.py`) |
 | `site/downloads/` | the built jar |
@@ -33,7 +33,7 @@ Modes and metres vary on purpose: Khemet leans on harmonic minor, phrygian and d
 ```sh
 pip install numpy pillow soundfile
 PYTHONPATH=tools python3 tools/build.py            # renders only what changed (cached by score + engine hash)
-npm install && npm run build                       # Nuxt front end -> site/**/index.html and site/_nuxt (node 20+)
+npm install && npm run build                       # SvelteKit front end -> site/*.html and site/_app (node 20+)
 PYTHONPATH=tools python3 tools/check_site.py
 python3 tools/export_pack.py                       # -> export/<modid>/assets/<modid>/
 ```

@@ -33,7 +33,7 @@ total, worst_seam, peak, size = 0.0, 0.0, -99.0, 0
 for t in tracks:
     sid = t["id"]
     ogg = SITE / "audio" / f"{sid}.ogg"
-    check(ogg.exists() and (SITE / "spec" / f"{sid}.png").exists() and (SITE / f"t-{sid}" / "index.html").exists(), f"{sid}: audio, strip or page missing")
+    check(ogg.exists() and (SITE / "spec" / f"{sid}.png").exists() and (SITE / f"t-{sid}.html").exists(), f"{sid}: audio, strip or page missing")
     check((SITE / "scores" / f"{sid}.json").read_bytes() == scores[sid].read_bytes(), f"{sid}: site/scores copy differs from scores/")
     check(scores[sid].parent.name == t["game"] and sid.startswith(t["game"] + "_"), f"{sid}: id and mode folder disagree")
     check((SITE / "spec" / f"{sid}.png").read_bytes()[:8] == bytes.fromhex("89504e470d0a1a0a"), f"{sid}: strip is not a PNG")
@@ -117,25 +117,25 @@ for game, repo in (("khemet", "minecraft-khemet"), ("olympia", "minecraft-olympi
             check(cls in bars, f"{sid}: {cls} has no boss bar in {repo}")
 
 # pages
-pages = sorted([SITE / "index.html"] + [p for p in SITE.glob("*/index.html") if p.parent.name not in ("audio", "spec", "downloads", "_nuxt")])
-PN = lambda p: p.parent.name if p.name == "index.html" and p.parent != SITE else p.name
+pages = sorted(SITE.glob("*.html"))
+PN = lambda p: p.name
 check(len(pages) == 7 + len(tracks), f"expected {7 + len(tracks)} pages, found {len(pages)}")
 for p in pages:
     h = p.read_text(encoding="utf-8")
-    check('<link rel="icon" href="/favicon.svg" type="image/svg+xml">' in h, f"{PN(p)}: favicon link")
+    check('<link rel="icon" href="/favicon.svg" type="image/svg+xml"' in h, f"{PN(p)}: favicon link")
     check(re.search(r'<link rel="canonical" href="' + re.escape(DOMAIN), h) is not None, f"{PN(p)}: canonical")
     check(h.count("<h1") == 1, f"{PN(p)}: needs exactly one h1 (rendered by the Vue app)")
-    check("__NUXT__" in h or "id=\"__nuxt\"" in h, f"{PN(p)}: not a Nuxt page")
+    check("__sveltekit" in h, f"{PN(p)}: not a SvelteKit page")
     check("Terraria" not in h.replace("Terraria Music library", ""), f"{PN(p)}: mentions Terraria")
     for ref in re.findall(r'(?:href|src)="([^"#]+)', h):
         if ref.startswith(("http://", "https://", "mailto:")):
             check(ref.startswith((DOMAIN, "https://github.com/SolutionsAsService/")), f"{PN(p)}: external reference {ref}")
             continue
         r = ref.lstrip("/")
-        ok = (SITE / r).is_file() or (SITE / r / "index.html").exists() or (r == "" and (SITE / "index.html").exists()) or (SITE / (r + ".html")).exists()
+        ok = (SITE / r).is_file() or (r == "" and (SITE / "index.html").exists()) or (SITE / (r + ".html")).exists()
         check(ok, f"{PN(p)}: broken link {ref}")
-css = "".join(f.read_text(encoding="utf-8") for f in (SITE / "_nuxt").rglob("*.css"))
-check(css != "", "no built css in site/_nuxt (run npm run build)")
+css = "".join(f.read_text(encoding="utf-8") for f in (SITE / "_app").rglob("*.css"))
+check(css != "", "no built css in site/_app (run npm run build)")
 check("\r" not in css, "style.css has CRLF")
 for g in ("khemet", "olympia", "asgard"):
     check(f".m-{g}" in css, f"style.css: no theme for {g}")

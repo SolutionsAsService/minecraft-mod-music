@@ -1,1 +1,0 @@
-import{D as e}from"./DnDsjMuv.js";import{a as s,u as t}from"./BnrTLPWY.js";function n(a,o,r){const g=a?`${e}/${a}`:`${e}/`;s({title:o,description:r,ogType:"website",ogTitle:o,ogDescription:r,ogUrl:g,ogImage:`${e}/og.png`,twitterCard:"summary_large_image"}),t({link:[{rel:"canonical",href:g}]})}export{n as u};
