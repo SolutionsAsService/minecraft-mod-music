@@ -7,3 +7,5 @@ mod/.gradle/
 mod/src/main/resources/assets/modmusic/sounds/
 mod/src/main/resources/assets/modmusic/sounds.json
 node_modules/
+.nuxt/
+.output/
